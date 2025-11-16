@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qinghui Xiong | Personal Website</title>
+  <meta name="description" content="Personal website of Qinghui Xiong - student, researcher, and creator." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-lang="en" id="top">
+  <header class="site-header">
+    <div class="container nav-container">
+      <div class="logo">
+        <a href="#top">Qinghui Xiong</a>
+      </div>
+      <nav class="nav" id="nav">
+        <a href="#about">
+          <span class="lang-en">About</span>
+          <span class="lang-zh">关于</span>
+        </a>
+        <a href="#projects">
+          <span class="lang-en">Projects</span>
+          <span class="lang-zh">项目</span>
+        </a>
+        <a href="#research">
+          <span class="lang-en">Research</span>
+          <span class="lang-zh">学术</span>
+        </a>
+        <a href="#experience">
+          <span class="lang-en">Experience</span>
+          <span class="lang-zh">经历</span>
+        </a>
+        <a href="#contact">
+          <span class="lang-en">Contact</span>
+          <span class="lang-zh">联系</span>
+        </a>
+      </nav>
+
+      <!-- 语言切换按钮 -->
+      <div class="lang-toggle" id="lang-toggle">
+        <button type="button" class="lang-btn active" data-lang-target="en">EN</button>
+        <button type="button" class="lang-btn" data-lang-target="zh">中</button>
+      </div>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="hero-label lang-en">Hi, I’m</p>
+          <p class="hero-label lang-zh">你好，我是</p>
+
+          <h1>Qinghui Xiong</h1>
+
+          <p class="hero-subtitle lang-en">
+            International student interested in <span class="highlight">mathematics</span>,
+            <span class="highlight">East Asian studies</span>, and
+            <span class="highlight">AI ethics</span>.
+          </p>
+          <p class="hero-subtitle zh lang-zh">
+            我是一名在读本科生，对<span class="highlight">数学</span>、
+            <span class="highlight">东亚研究</span>和
+            <span class="highlight">人工智能伦理</span>有浓厚兴趣，也在探索创意写作与游戏设计。
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="#projects">
+              <span class="lang-en">View Projects</span>
+              <span class="lang-zh">查看项目</span>
+            </a>
+            <a class="btn secondary" href="#contact">
+              <span class="lang-en">Contact Me</span>
+              <span class="lang-zh">联系我</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="avatar-placeholder">QX</div>
+          <ul class="hero-meta">
+            <li>
+              <strong class="lang-en">Location:</strong>
+              <strong class="lang-zh">所在地：</strong>
+              Grinnell, Iowa, USA
+            </li>
+            <li>
+              <strong class="lang-en">Focus:</strong>
+              <strong class="lang-zh">方向：</strong>
+              Math, East Asian Studies, AI Ethics
+            </li>
+            <li>
+              <strong class="lang-en">Languages:</strong>
+              <strong class="lang-zh">语言：</strong>
+              中文 · English
+            </li>
+          </ul>
+          <div class="hero-links">
+            <a href="https://github.com/你的GitHub用户名" target="_blank">GitHub</a>
+            <a href="#" target="_blank">
+              <span class="lang-en">Resume (PDF)</span>
+              <span class="lang-zh">简历（PDF）</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2>
+          <span class="lang-en">About Me</span>
+          <span class="lang-zh">关于我</span>
+        </h2>
+        <div class="section-grid">
+          <div>
+            <p class="lang-en">
+              I am an undergraduate student currently studying in the United States.
+              My interests span mathematics, social sciences, East Asian studies, and AI ethics.
+              I enjoy connecting rigorous analytical thinking with creative projects such as
+              board game design and poetry.
+            </p>
+            <p class="lang-en">
+              I care deeply about questions like how technology reshapes everyday life,
+              how culture travels and transforms, and how we can reduce prejudice and
+              create more just communities.
+            </p>
+          </div>
+          <div>
+            <p class="lang-zh">
+              我目前在美国就读本科，兴趣跨越<span class="highlight">数学</span>、
+              <span class="highlight">社会科学</span>、<span class="highlight">东亚研究</span>和
+              <span class="highlight">人工智能伦理</span>。我喜欢把严谨的分析思维和创意实践结合起来，
+              比如桌游设计、写诗和戏剧创作。
+            </p>
+            <p class="lang-zh">
+              我特别关注：科技如何重塑日常生活、文化如何在跨国流动中改变，以及我们如何通过制度与教育减少偏见，
+              建立更有同理心的社会。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <h2>
+          <span class="lang-en">Projects</span>
+          <span class="lang-zh">项目</span>
+        </h2>
+        <p class="section-intro lang-en">
+          A selection of personal and course projects. You can customize or add more cards here.
+        </p>
+        <p class="section-intro lang-zh">
+          这里展示部分个人与课程项目，你可以随时增删项目卡片。
+        </p>
+
+        <div class="card-grid">
+          <!-- 项目 1 -->
+          <article class="card">
+            <h3>
+              <span class="lang-en">Zen Poetry & Writing Practice</span>
+              <span class="lang-zh">禅诗与写作实践</span>
+            </h3>
+            <p class="tag">
+              <span class="lang-en">Writing · Zen Buddhism · EN/中文</span>
+              <span class="lang-zh">写作 · 禅宗 · 中英</span>
+            </p>
+            <p class="lang-en">
+              An essay exploring how Zen disciplines from Dōgen and Ikkyū can be applied to
+              improve contemporary poetry writing, focusing on impermanence, desire, and
+              mindfulness in the creative process.
+            </p>
+            <p class="lang-zh">
+              一篇结合禅宗与诗歌创作的论文，探讨道元与一休作品中的<span class="highlight">无常</span>、
+              <span class="highlight">欲望</span>和<span class="highlight">观照</span>如何帮助当代写作者训练专注与不执着。
+            </p>
+            <a href="#" class="card-link" target="_blank">
+              <span class="lang-en">Read more →</span>
+              <span class="lang-zh">查看详情 →</span>
+            </a>
+          </article>
+
+          <!-- 项目 2 -->
+          <article class="card">
+            <h3>
+              <span class="lang-en">AI Ethics in Entertainment</span>
+              <span class="lang-zh">娱乐型 AI 的伦理问题</span>
+            </h3>
+            <p class="tag">
+              <span class="lang-en">AI Ethics · Research</span>
+              <span class="lang-zh">AI 伦理 · 研究</span>
+            </p>
+            <p class="lang-en">
+              Research on how emotionally responsive AI used in entertainment and games
+              can shape users' narratives, identities, and emotional dependence,
+              and what ethical safeguards might be needed.
+            </p>
+            <p class="lang-zh">
+              研究娱乐类情感对话 AI 及其衍生游戏如何影响用户的叙事方式、自我认同与情感依赖，
+              并思考在此过程中应当建立怎样的伦理保护机制。
+            </p>
+            <a href="#" class="card-link" target="_blank">
+              <span class="lang-en">Read more →</span>
+              <span class="lang-zh">查看详情 →</span>
+            </a>
+          </article>
+
+          <!-- 项目 3 -->
+          <article class="card">
+            <h3>
+              <span class="lang-en">Network Analysis of Chan Koans</span>
+              <span class="lang-zh">禅宗公案的语义网络分析</span>
+            </h3>
+            <p class="tag">
+              <span class="lang-en">Math · Data · Buddhism</span>
+              <span class="lang-zh">数学 · 数据 · 佛教</span>
+            </p>
+            <p class="lang-en">
+              A work-in-progress project using graph theory and text analysis to model
+              the semantic networks in classical Chan koan collections such as
+              <em>The Gateless Gate</em> and <em>Blue Cliff Record</em>.
+            </p>
+            <p class="lang-zh">
+              使用图论与文本分析方法，对《无门关》《碧岩录》等禅宗公案文本构建语义网络，
+              观察公案之间的关联结构与核心主题分布（进行中项目）。
+            </p>
+            <a href="#" class="card-link" target="_blank">
+              <span class="lang-en">Read more →</span>
+              <span class="lang-zh">查看详情 →</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research -->
+    <section id="research" class="section">
+      <div class="container">
+        <h2>
+          <span class="lang-en">Research & Writing</span>
+          <span class="lang-zh">学术与写作</span>
+        </h2>
+        <div class="section-grid">
+          <div>
+            <h3>
+              <span class="lang-en">Areas of Interest</span>
+              <span class="lang-zh">研究兴趣</span>
+            </h3>
+            <ul class="list">
+              <li class="lang-en">AI ethics and social impact</li>
+              <li class="lang-zh">人工智能伦理与社会影响</li>
+              <li class="lang-en">Modern Chinese & East Asian history</li>
+              <li class="lang-zh">中国与东亚近现代史</li>
+              <li class="lang-en">Buddhist thought and practice</li>
+              <li class="lang-zh">佛教思想与实践</li>
+              <li class="lang-en">Mathematics and quantitative methods</li>
+              <li class="lang-zh">数学与定量分析</li>
+            </ul>
+          </div>
+          <div>
+            <h3>
+              <span class="lang-en">Selected Works</span>
+              <span class="lang-zh">代表性作品</span>
+            </h3>
+            <ul class="list">
+              <li>
+                <strong>“From Graph Theory to Chan Koans”</strong><br />
+                <span class="lang-en">
+                  A methodological proposal for using network analysis to re-interpret
+                  classical Zen texts.
+                </span>
+                <span class="lang-zh">
+                  用网络分析重读禅宗经典的研究设想。
+                </span>
+              </li>
+              <li>
+                <strong>“Citizenship, Hukou, and Migrant Workers”</strong><br />
+                <span class="lang-en">
+                  Course essay on the interplay between citizenship, hukou制度, and
+                  rural-urban inequality in contemporary China.
+                </span>
+                <span class="lang-zh">
+                  探讨公民身份、户口制度与当代中国城乡不平等之间关系的课程论文。
+                </span>
+              </li>
+              <li>
+                <strong>“Compassion in the Landscape of Suffering”</strong><br />
+                <span class="lang-en">
+                  Reflection and response to contemporary works on mindfulness and compassion
+                  training.
+                </span>
+                <span class="lang-zh">
+                  关于正念与慈悲训练的阅读回应。
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="section section-alt">
+      <div class="container">
+        <h2>
+          <span class="lang-en">Experience</span>
+          <span class="lang-zh">经历</span>
+        </h2>
+        <div class="timeline">
+          <article class="timeline-item">
+            <h3>
+              <span class="lang-en">AI Research Intern · Artificial Intelligence for Entertainment</span>
+              <span class="lang-zh">AI 研究实习生 · 娱乐型人工智能项目</span>
+            </h3>
+            <p class="timeline-meta">Summer 20XX</p>
+            <p class="lang-en">
+              Conducted research on ethical risks of emotionally responsive AI, including
+              emotional over-reliance, narrative manipulation, and potential harms to
+              vulnerable users such as children and those forming their identities.
+            </p>
+            <p class="lang-zh">
+              分析情感对话 AI 及相关游戏的潜在风险，
+              关注情感依赖、叙事操控以及对儿童等易受影响人群的长期影响。
+            </p>
+          </article>
+
+          <article class="timeline-item">
+            <h3>
+              <span class="lang-en">Linyu School Funding Program · Co-founder</span>
+              <span class="lang-zh">邻育学堂资助计划 · 联合发起人</span>
+            </h3>
+            <p class="timeline-meta">20XX – Present</p>
+            <p class="lang-en">
+              Co-founded a program in Sichuan to support preschool-age left-behind children
+              and those from single-parent or divorced families, focusing on education
+              and care resources in rural areas.
+            </p>
+            <p class="lang-zh">
+              联合发起“四川邻育学堂”资助项目，为农村地区的学前留守儿童和单亲/离异家庭儿童
+              提供教育与照料支持，关注城乡发展不平衡与儿童成长环境。
+            </p>
+          </article>
+
+          <article class="timeline-item">
+            <h3>
+              <span class="lang-en">Student Leadership & Campus Activities</span>
+              <span class="lang-zh">学生领导力与校园活动</span>
+            </h3>
+            <p class="timeline-meta">Ongoing</p>
+            <p class="lang-en">
+              Active in student organizations, cultural programming, and academic communities,
+              with experience in budgeting, event planning, and cross-cultural communication.
+            </p>
+            <p class="lang-zh">
+              积极参与校园社团、文化活动与学术社群，积累了活动筹办、预算管理与跨文化沟通方面的经验。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2>
+          <span class="lang-en">Contact</span>
+          <span class="lang-zh">联系我</span>
+        </h2>
+        <p class="section-intro lang-en">
+          The easiest way to reach me is by email. You can also find me on GitHub or other platforms.
+        </p>
+        <p class="section-intro lang-zh">
+          联系我最便捷的方式是电子邮件，你也可以通过 GitHub 等平台找到我。
+        </p>
+
+        <div class="contact-grid">
+          <div>
+            <h3>
+              <span class="lang-en">Direct Contact</span>
+              <span class="lang-zh">直接联系</span>
+            </h3>
+            <ul class="list">
+              <li>
+                <strong class="lang-en">Email: </strong>
+                <strong class="lang-zh">邮箱：</strong>
+                <a href="mailto:youremail@example.com">youremail@example.com</a>
+              </li>
+              <li>
+                <strong>GitHub：</strong>
+                <a href="https://github.com/你的GitHub用户名" target="_blank">github.com/你的GitHub用户名</a>
+              </li>
+              <li class="lang-en">
+                <strong>Other:</strong> LinkedIn, WeChat, etc.
+              </li>
+              <li class="lang-zh">
+                <strong>其他：</strong> LinkedIn、微信等（可按需补充）
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>
+              <span class="lang-en">Short Note</span>
+              <span class="lang-zh">一点说明</span>
+            </h3>
+            <p class="lang-en">
+              You can fork this website’s repository on GitHub and see how it is built.
+              This page is intentionally kept simple and static so it loads fast and is easy to maintain.
+            </p>
+            <p class="lang-zh">
+              你可以在 GitHub 上 fork 本站的仓库，修改其中的文字与样式来做自己的主页。
+              整个页面是纯静态的 HTML + CSS，方便在 GitHub Pages 上部署，也方便长期维护。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Qinghui Xiong. All rights reserved.</p>
+      <p class="footer-note">
+        <span class="lang-en">Built with plain HTML &amp; CSS · Deployed on GitHub Pages.</span>
+        <span class="lang-zh">使用纯 HTML 与 CSS 构建 · 部署于 GitHub Pages。</span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
