@@ -218,7 +218,7 @@
         const twitterTitle = document.querySelector('meta[name="twitter:title"]');
         const twitterDescription = document.querySelector('meta[name="twitter:description"]');
 
-        function setLanguage(language, persist = true) {
+        function setLanguage(language) {
           const next = language === "zh" ? "zh" : "en";
           const text = translations[next];
           root.dataset.language = next;
@@ -242,15 +242,11 @@
             button.classList.toggle("is-active", active);
             button.setAttribute("aria-pressed", String(active));
           });
-          if (persist) localStorage.setItem("site-language", next);
         }
 
-        let initial = "en";
-        try {
-          const saved = localStorage.getItem("site-language");
-          initial = saved === "zh" || saved === "en" ? saved : (navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en");
-        } catch (_) {}
-        setLanguage(initial, false);
+        const locale = navigator.languages?.[0] || navigator.language || "en";
+        const initial = locale.toLowerCase().startsWith("zh") ? "zh" : "en";
+        setLanguage(initial);
         document.querySelectorAll("[data-set-language]").forEach((button) => button.addEventListener("click", () => setLanguage(button.dataset.setLanguage)));
       })();
     </script>
