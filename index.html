@@ -1,442 +1,258 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Qinghui Xiong | Personal Website</title>
-  <meta name="description" content="Personal website of Qinghui Xiong - student, researcher, and creator." />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-</head>
-<body data-lang="en" id="top">
-  <header class="site-header">
-    <div class="container nav-container">
-      <div class="logo">
-        <a href="#top">Qinghui Xiong</a>
-      </div>
-      <nav class="nav" id="nav">
-        <a href="#about">
-          <span class="lang-en">About</span>
-          <span class="lang-zh">关于</span>
-        </a>
-        <a href="#projects">
-          <span class="lang-en">Projects</span>
-          <span class="lang-zh">项目</span>
-        </a>
-        <a href="#research">
-          <span class="lang-en">Research</span>
-          <span class="lang-zh">学术</span>
-        </a>
-        <a href="#experience">
-          <span class="lang-en">Experience</span>
-          <span class="lang-zh">经历</span>
-        </a>
-        <a href="#contact">
-          <span class="lang-en">Contact</span>
-          <span class="lang-zh">联系</span>
-        </a>
-      </nav>
+<!doctype html>
+<html lang="en" data-language="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Qinghui Xiong (熊清辉) — Research &amp; PhD Applications</title>
+    <meta name="description" content="Qinghui Xiong (熊清辉) is an undergraduate at Grinnell College interested in applied mathematics, machine learning, and doctoral research." />
+    <meta name="theme-color" content="#f1eee6" />
+    <link rel="canonical" href="https://qinghuixiong.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://qinghuixiong.github.io/" />
+    <meta property="og:title" content="Qinghui Xiong (熊清辉) — Research &amp; PhD Applications" />
+    <meta property="og:description" content="Undergraduate at Grinnell College interested in applied mathematics, machine learning, and doctoral research." />
+    <meta property="og:image" content="https://qinghuixiong.github.io/profile.png" />
+    <meta property="og:image:width" content="800" />
+    <meta property="og:image:height" content="800" />
+    <meta property="og:image:alt" content="Portrait of Qinghui Xiong (熊清辉)" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Qinghui Xiong (熊清辉) — Research &amp; PhD Applications" />
+    <meta name="twitter:description" content="Undergraduate at Grinnell College interested in applied mathematics, machine learning, and doctoral research." />
+    <meta name="twitter:image" content="https://qinghuixiong.github.io/profile.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Qinghui Xiong",
+        "alternateName": "熊清辉",
+        "url": "https://qinghuixiong.github.io/",
+        "email": "mailto:xiongqin@grinnell.edu",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "Grinnell College" },
+        "knowsAbout": ["Applied Mathematics", "Machine Learning"],
+        "sameAs": ["https://github.com/QinghuiXiong", "https://www.linkedin.com/in/qinghui-xiong/"]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="site-root" id="site-root" data-language="en">
+      <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
 
-      <!-- 语言切换按钮 -->
-      <div class="lang-toggle" id="lang-toggle">
-        <button type="button" class="lang-btn active" data-lang-target="en">EN</button>
-        <button type="button" class="lang-btn" data-lang-target="zh">中</button>
-      </div>
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="Qinghui Xiong home">Q<span>X</span></a>
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="#archive" data-i18n="navResearch">Research</a>
+          <a href="#publications" data-i18n="navRecord">Research record</a>
+          <a href="#about" data-i18n="navProfile">Profile</a>
+        </nav>
+        <div class="header-actions">
+          <div class="language-switch" role="group" aria-label="Choose language">
+            <button type="button" class="is-active" aria-pressed="true" data-set-language="en">EN</button>
+            <button type="button" aria-pressed="false" data-set-language="zh">中文</button>
+          </div>
+        </div>
+      </header>
 
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
-        ☰
-      </button>
+      <main id="main">
+        <section class="hero" id="top" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span data-i18n="eyebrow">UNDERGRADUATE · GRINNELL COLLEGE</span></p>
+
+            <div data-lang-block="en">
+              <h1 id="hero-title">Qinghui<br /><span>Xiong.</span></h1>
+            </div>
+            <div class="zh-name-lockup" data-lang-block="zh">
+              <h1 class="hero-name-zh">熊清辉</h1>
+              <p class="english-signature"><span aria-hidden="true"></span> QINGHUI XIONG</p>
+            </div>
+
+            <p class="hero-intro">
+              <span data-i18n="introBefore">I’m interested in </span><strong data-i18n="introFocus">applied mathematics and machine learning</strong><span data-i18n="introAfter">, currently studying at Grinnell College and preparing for doctoral research.</span>
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#archive"><span data-i18n="explore">Explore research</span><span aria-hidden="true">↓</span></a>
+              <a class="button button-ghost" href="mailto:xiongqin@grinnell.edu"><span data-i18n="email">Email me</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <div class="hero-art hero-portrait">
+            <img class="profile-photo" src="profile.png" alt="Qinghui Xiong (熊清辉)" width="800" height="800" fetchpriority="high" />
+            <div class="art-grid" aria-hidden="true"></div>
+            <div class="portrait-vignette" aria-hidden="true"></div>
+            <div class="portrait-mark" aria-hidden="true">QX</div>
+            <div class="portrait-corner" aria-hidden="true"></div>
+            <div class="art-label art-label-top">PROFILE / 001</div>
+            <div class="art-label art-label-bottom" data-i18n="artLabel">APPLIED MATH × MACHINE LEARNING</div>
+          </div>
+        </section>
+
+        <section class="manifesto" aria-label="Research introduction">
+          <p class="section-kicker" data-i18n="placeFor">A PLACE FOR</p>
+          <p class="manifesto-text"><span data-i18n="manifestoLead">Applied mathematics, learning systems,</span><br /><em data-i18n="manifestoAccent">and questions worth pursuing.</em></p>
+          <p class="manifesto-note"><span data-i18n="manifestoNote">Research profile for doctoral applications.</span><br /><span data-i18n="manifestoNoteSecond">Open to ideas and collaboration.</span></p>
+        </section>
+
+        <section class="archive section-shell" id="archive" aria-labelledby="archive-title">
+          <div class="section-heading">
+            <p class="section-index" data-i18n="researchIndex">01 / RESEARCH PROFILE</p>
+            <h2 id="archive-title" data-i18n="researchTitle">At a glance</h2>
+            <p data-i18n="researchNote">Current focus, academic setting, and collaboration status.</p>
+          </div>
+          <div class="archive-grid">
+            <article class="archive-card">
+              <div class="card-topline"><span data-i18n="cardOneLabel">CURRENT FOCUS</span><span>01</span></div>
+              <div class="card-mark" aria-hidden="true">01</div>
+              <div class="card-copy"><h3 data-i18n="cardOneTitle">Applied mathematics &amp; machine learning</h3><p data-i18n="cardOneDescription">My current interests center on applied mathematics and machine learning.</p></div>
+              <span class="coming-soon" data-i18n="cardOneStatus">CURRENT</span>
+            </article>
+            <article class="archive-card">
+              <div class="card-topline"><span data-i18n="cardTwoLabel">BACKGROUND</span><span>02</span></div>
+              <div class="card-mark" aria-hidden="true">02</div>
+              <div class="card-copy"><h3 data-i18n="cardTwoTitle">Grinnell College</h3><p data-i18n="cardTwoDescription">Currently pursuing undergraduate studies at Grinnell College.</p></div>
+              <span class="coming-soon" data-i18n="cardTwoStatus">CURRENT</span>
+            </article>
+            <article class="archive-card">
+              <div class="card-topline"><span data-i18n="cardThreeLabel">COLLABORATION</span><span>03</span></div>
+              <div class="card-mark" aria-hidden="true">03</div>
+              <div class="card-copy"><h3 data-i18n="cardThreeTitle">Open to collaboration</h3><p data-i18n="cardThreeDescription">Interested in research conversations and collaboration in related areas.</p></div>
+              <span class="coming-soon" data-i18n="cardThreeStatus">LET’S CONNECT</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="publications section-shell" id="publications" aria-labelledby="publications-title">
+          <div class="section-heading">
+            <p class="section-index" data-i18n="recordIndex">02 / RESEARCH RECORD</p>
+            <h2 id="publications-title" data-i18n="recordTitle">Research record</h2>
+            <p data-i18n="recordNote">Projects, manuscripts, and publications will be collected here.</p>
+          </div>
+          <div class="publication-placeholder">
+            <span data-i18n="outputs">RESEARCH OUTPUTS</span>
+            <p data-i18n="recordPlaceholder">Research projects and publications will be added after the academic record is confirmed.</p>
+            <span data-i18n="inProgress">IN PROGRESS</span>
+          </div>
+        </section>
+
+        <section class="about section-shell" id="about" aria-labelledby="about-title">
+          <div class="about-label"><p class="section-index" data-i18n="profileIndex">03 / PROFILE</p><span class="vertical-rule" aria-hidden="true"></span></div>
+          <div class="about-copy">
+            <h2 id="about-title"><span data-i18n="profileLead">Applied mathematics &amp;</span><br /><span data-i18n="profileAccent">machine learning.</span></h2>
+            <div class="about-columns"><p data-i18n="profileOne">I am currently an undergraduate at Grinnell College. My academic interests center on applied mathematics and machine learning.</p><p data-i18n="profileTwo">I am preparing for doctoral study and looking to collaborate. This site is becoming a concise record of my questions, methods, and research outputs.</p></div>
+          </div>
+        </section>
+
+        <section class="now section-shell" id="now" aria-labelledby="now-title">
+          <div class="now-card">
+            <div class="now-meta"><p class="section-index" data-i18n="nowIndex">04 / NOW</p><p data-i18n="date">AUGUST 2026</p></div>
+            <div class="now-main">
+              <p class="pulse-label"><span class="pulse" aria-hidden="true"></span><span data-i18n="currently">CURRENTLY</span></p>
+              <h2 id="now-title" data-i18n="nowTitle">Preparing for doctoral study.</h2>
+              <p data-i18n="nowBody">Refining my research direction and organizing the projects, writing, and academic materials that tell that story clearly.</p>
+            </div>
+            <div class="now-symbol" aria-hidden="true">↗</div>
+          </div>
+        </section>
+
+        <section class="contact section-shell" id="contact" aria-labelledby="contact-title">
+          <p class="section-index" data-i18n="contactIndex">05 / CONTACT</p>
+          <div class="contact-row">
+            <h2 id="contact-title"><span data-i18n="contactLead">Let’s talk</span><br /><em data-i18n="contactAccent">research.</em></h2>
+            <div class="contact-action">
+              <p data-i18n="contactBody">I’m open to research conversations and collaboration in applied mathematics and machine learning.</p>
+              <a href="mailto:xiongqin@grinnell.edu">xiongqin@grinnell.edu <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/QinghuiXiong" target="_blank" rel="noreferrer">GitHub / QinghuiXiong <span aria-hidden="true">↗</span></a>
+              <a href="https://www.linkedin.com/in/qinghui-xiong/" target="_blank" rel="noreferrer">LinkedIn / Qinghui Xiong <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>© 2026 QINGHUI XIONG · 熊清辉</p>
+        <p data-i18n="portfolio">ACADEMIC PORTFOLIO</p>
+        <a href="#top"><span data-i18n="backToTop">BACK TO TOP</span> ↑</a>
+      </footer>
     </div>
-  </header>
 
-  <main>
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-inner">
-        <div class="hero-text">
-          <p class="hero-label lang-en">Hi, I’m</p>
-          <p class="hero-label lang-zh">你好，我是</p>
+    <script>
+      (() => {
+        const translations = {
+          en: {
+            title: "Qinghui Xiong (熊清辉) — Research & PhD Applications",
+            description: "Qinghui Xiong (熊清辉) is an undergraduate at Grinnell College interested in applied mathematics, machine learning, and doctoral research.",
+            skip: "Skip to main content", navResearch: "Research", navRecord: "Research record", navProfile: "Profile",
+            eyebrow: "UNDERGRADUATE · GRINNELL COLLEGE", introBefore: "I’m interested in ", introFocus: "applied mathematics and machine learning", introAfter: ", currently studying at Grinnell College and preparing for doctoral research.",
+            explore: "Explore research", email: "Email me", artLabel: "APPLIED MATH × MACHINE LEARNING",
+            placeFor: "A PLACE FOR", manifestoLead: "Applied mathematics, learning systems,", manifestoAccent: "and questions worth pursuing.", manifestoNote: "Research profile for doctoral applications.", manifestoNoteSecond: "Open to ideas and collaboration.",
+            researchIndex: "01 / RESEARCH PROFILE", researchTitle: "At a glance", researchNote: "Current focus, academic setting, and collaboration status.",
+            cardOneLabel: "CURRENT FOCUS", cardOneTitle: "Applied mathematics & machine learning", cardOneDescription: "My current interests center on applied mathematics and machine learning.", cardOneStatus: "CURRENT",
+            cardTwoLabel: "BACKGROUND", cardTwoTitle: "Grinnell College", cardTwoDescription: "Currently pursuing undergraduate studies at Grinnell College.", cardTwoStatus: "CURRENT",
+            cardThreeLabel: "COLLABORATION", cardThreeTitle: "Open to collaboration", cardThreeDescription: "Interested in research conversations and collaboration in related areas.", cardThreeStatus: "LET’S CONNECT",
+            recordIndex: "02 / RESEARCH RECORD", recordTitle: "Research record", recordNote: "Projects, manuscripts, and publications will be collected here.", outputs: "RESEARCH OUTPUTS", recordPlaceholder: "Research projects and publications will be added after the academic record is confirmed.", inProgress: "IN PROGRESS",
+            profileIndex: "03 / PROFILE", profileLead: "Applied mathematics &", profileAccent: "machine learning.", profileOne: "I am currently an undergraduate at Grinnell College. My academic interests center on applied mathematics and machine learning.", profileTwo: "I am preparing for doctoral study and looking to collaborate. This site is becoming a concise record of my questions, methods, and research outputs.",
+            nowIndex: "04 / NOW", date: "AUGUST 2026", currently: "CURRENTLY", nowTitle: "Preparing for doctoral study.", nowBody: "Refining my research direction and organizing the projects, writing, and academic materials that tell that story clearly.",
+            contactIndex: "05 / CONTACT", contactLead: "Let’s talk", contactAccent: "research.", contactBody: "I’m open to research conversations and collaboration in applied mathematics and machine learning.", portfolio: "ACADEMIC PORTFOLIO", backToTop: "BACK TO TOP"
+          },
+          zh: {
+            title: "熊清辉 — 研究主页与博士申请",
+            description: "熊清辉是格林内尔学院本科生，关注应用数学、机器学习与博士阶段研究。",
+            skip: "跳到主要内容", navResearch: "研究方向", navRecord: "科研记录", navProfile: "个人简介",
+            eyebrow: "本科生 · 格林内尔学院", introBefore: "我的研究兴趣是", introFocus: "应用数学与机器学习", introAfter: "。目前就读于格林内尔学院本科，并为博士阶段的研究做准备。",
+            explore: "查看研究概览", email: "发送邮件", artLabel: "应用数学 × 机器学习",
+            placeFor: "关注方向", manifestoLead: "应用数学、机器学习，", manifestoAccent: "与值得追问的问题。", manifestoNote: "面向博士申请的学术主页。", manifestoNoteSecond: "欢迎交流想法与研究合作。",
+            researchIndex: "01 / 研究概览", researchTitle: "研究一览", researchNote: "当前兴趣、教育背景与合作意向。",
+            cardOneLabel: "研究兴趣", cardOneTitle: "应用数学与机器学习", cardOneDescription: "我目前主要关注应用数学与机器学习相关问题。", cardOneStatus: "当前方向",
+            cardTwoLabel: "教育背景", cardTwoTitle: "格林内尔学院", cardTwoDescription: "目前在格林内尔学院攻读本科学位。", cardTwoStatus: "本科在读",
+            cardThreeLabel: "研究合作", cardThreeTitle: "期待交流与合作", cardThreeDescription: "欢迎围绕相关研究问题展开交流与合作。", cardThreeStatus: "欢迎联系",
+            recordIndex: "02 / 科研记录", recordTitle: "科研记录", recordNote: "研究项目、论文手稿与发表成果将汇总于此。", outputs: "研究成果", recordPlaceholder: "确认学术经历后，我会在这里补充研究项目与发表成果。", inProgress: "持续更新",
+            profileIndex: "03 / 个人简介", profileLead: "应用数学与", profileAccent: "机器学习。", profileOne: "我目前是格林内尔学院本科生，学术兴趣集中在应用数学与机器学习。", profileTwo: "我正在为博士阶段的学习与研究做准备，也期待研究合作。这个网站将逐步记录我的问题、方法与研究成果。",
+            nowIndex: "04 / 近期动态", date: "2026年8月", currently: "正在进行", nowTitle: "准备博士阶段的学习与研究。", nowBody: "进一步明确研究方向，并系统整理项目、写作与申请材料，清晰呈现自己的学术轨迹。",
+            contactIndex: "05 / 联系方式", contactLead: "一起聊聊", contactAccent: "研究。", contactBody: "欢迎就应用数学与机器学习相关问题交流，也期待潜在的研究合作。", portfolio: "学术主页", backToTop: "返回顶部"
+          }
+        };
 
-          <h1>Qinghui Xiong</h1>
+        const root = document.getElementById("site-root");
+        const metaDescription = document.querySelector('meta[name="description"]');
+        const ogTitle = document.querySelector('meta[property="og:title"]');
+        const ogDescription = document.querySelector('meta[property="og:description"]');
+        const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+        const twitterDescription = document.querySelector('meta[name="twitter:description"]');
 
-          <p class="hero-subtitle lang-en">
-            International student interested in <span class="highlight">mathematics</span>,
-            <span class="highlight">East Asian studies</span>, and
-            <span class="highlight">AI ethics</span>.
-          </p>
-          <p class="hero-subtitle zh lang-zh">
-            我是一名在读本科生，对<span class="highlight">数学</span>、
-            <span class="highlight">东亚研究</span>和
-            <span class="highlight">人工智能伦理</span>有浓厚兴趣，也在探索创意写作与游戏设计。
-          </p>
+        function setLanguage(language, persist = true) {
+          const next = language === "zh" ? "zh" : "en";
+          const text = translations[next];
+          root.dataset.language = next;
+          document.documentElement.dataset.language = next;
+          document.documentElement.lang = next === "zh" ? "zh-CN" : "en";
+          document.title = text.title;
+          metaDescription.content = text.description;
+          ogTitle.content = text.title;
+          ogDescription.content = text.description;
+          twitterTitle.content = text.title;
+          twitterDescription.content = text.description;
+          document.querySelector(".brand").setAttribute("aria-label", next === "zh" ? "熊清辉首页" : "Qinghui Xiong home");
+          document.querySelector(".nav").setAttribute("aria-label", next === "zh" ? "主导航" : "Primary navigation");
+          document.querySelector(".language-switch").setAttribute("aria-label", next === "zh" ? "选择语言" : "Choose language");
+          document.querySelectorAll("[data-i18n]").forEach((element) => {
+            const key = element.dataset.i18n;
+            if (text[key] !== undefined) element.textContent = text[key];
+          });
+          document.querySelectorAll("[data-set-language]").forEach((button) => {
+            const active = button.dataset.setLanguage === next;
+            button.classList.toggle("is-active", active);
+            button.setAttribute("aria-pressed", String(active));
+          });
+          if (persist) localStorage.setItem("site-language", next);
+        }
 
-          <div class="hero-actions">
-            <a class="btn primary" href="#projects">
-              <span class="lang-en">View Projects</span>
-              <span class="lang-zh">查看项目</span>
-            </a>
-            <a class="btn secondary" href="#contact">
-              <span class="lang-en">Contact Me</span>
-              <span class="lang-zh">联系我</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="hero-card">
-          <div class="avatar-placeholder">QX</div>
-          <ul class="hero-meta">
-            <li>
-              <strong class="lang-en">Location:</strong>
-              <strong class="lang-zh">所在地：</strong>
-              Grinnell, Iowa, USA
-            </li>
-            <li>
-              <strong class="lang-en">Focus:</strong>
-              <strong class="lang-zh">方向：</strong>
-              Math, East Asian Studies, AI Ethics
-            </li>
-            <li>
-              <strong class="lang-en">Languages:</strong>
-              <strong class="lang-zh">语言：</strong>
-              中文 · English
-            </li>
-          </ul>
-          <div class="hero-links">
-            <a href="https://github.com/你的GitHub用户名" target="_blank">GitHub</a>
-            <a href="#" target="_blank">
-              <span class="lang-en">Resume (PDF)</span>
-              <span class="lang-zh">简历（PDF）</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About -->
-    <section id="about" class="section">
-      <div class="container">
-        <h2>
-          <span class="lang-en">About Me</span>
-          <span class="lang-zh">关于我</span>
-        </h2>
-        <div class="section-grid">
-          <div>
-            <p class="lang-en">
-              I am an undergraduate student currently studying in the United States.
-              My interests span mathematics, social sciences, East Asian studies, and AI ethics.
-              I enjoy connecting rigorous analytical thinking with creative projects such as
-              board game design and poetry.
-            </p>
-            <p class="lang-en">
-              I care deeply about questions like how technology reshapes everyday life,
-              how culture travels and transforms, and how we can reduce prejudice and
-              create more just communities.
-            </p>
-          </div>
-          <div>
-            <p class="lang-zh">
-              我目前在美国就读本科，兴趣跨越<span class="highlight">数学</span>、
-              <span class="highlight">社会科学</span>、<span class="highlight">东亚研究</span>和
-              <span class="highlight">人工智能伦理</span>。我喜欢把严谨的分析思维和创意实践结合起来，
-              比如桌游设计、写诗和戏剧创作。
-            </p>
-            <p class="lang-zh">
-              我特别关注：科技如何重塑日常生活、文化如何在跨国流动中改变，以及我们如何通过制度与教育减少偏见，
-              建立更有同理心的社会。
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects -->
-    <section id="projects" class="section section-alt">
-      <div class="container">
-        <h2>
-          <span class="lang-en">Projects</span>
-          <span class="lang-zh">项目</span>
-        </h2>
-        <p class="section-intro lang-en">
-          A selection of personal and course projects. You can customize or add more cards here.
-        </p>
-        <p class="section-intro lang-zh">
-          这里展示部分个人与课程项目，你可以随时增删项目卡片。
-        </p>
-
-        <div class="card-grid">
-          <!-- 项目 1 -->
-          <article class="card">
-            <h3>
-              <span class="lang-en">Zen Poetry & Writing Practice</span>
-              <span class="lang-zh">禅诗与写作实践</span>
-            </h3>
-            <p class="tag">
-              <span class="lang-en">Writing · Zen Buddhism · EN/中文</span>
-              <span class="lang-zh">写作 · 禅宗 · 中英</span>
-            </p>
-            <p class="lang-en">
-              An essay exploring how Zen disciplines from Dōgen and Ikkyū can be applied to
-              improve contemporary poetry writing, focusing on impermanence, desire, and
-              mindfulness in the creative process.
-            </p>
-            <p class="lang-zh">
-              一篇结合禅宗与诗歌创作的论文，探讨道元与一休作品中的<span class="highlight">无常</span>、
-              <span class="highlight">欲望</span>和<span class="highlight">观照</span>如何帮助当代写作者训练专注与不执着。
-            </p>
-            <a href="#" class="card-link" target="_blank">
-              <span class="lang-en">Read more →</span>
-              <span class="lang-zh">查看详情 →</span>
-            </a>
-          </article>
-
-          <!-- 项目 2 -->
-          <article class="card">
-            <h3>
-              <span class="lang-en">AI Ethics in Entertainment</span>
-              <span class="lang-zh">娱乐型 AI 的伦理问题</span>
-            </h3>
-            <p class="tag">
-              <span class="lang-en">AI Ethics · Research</span>
-              <span class="lang-zh">AI 伦理 · 研究</span>
-            </p>
-            <p class="lang-en">
-              Research on how emotionally responsive AI used in entertainment and games
-              can shape users' narratives, identities, and emotional dependence,
-              and what ethical safeguards might be needed.
-            </p>
-            <p class="lang-zh">
-              研究娱乐类情感对话 AI 及其衍生游戏如何影响用户的叙事方式、自我认同与情感依赖，
-              并思考在此过程中应当建立怎样的伦理保护机制。
-            </p>
-            <a href="#" class="card-link" target="_blank">
-              <span class="lang-en">Read more →</span>
-              <span class="lang-zh">查看详情 →</span>
-            </a>
-          </article>
-
-          <!-- 项目 3 -->
-          <article class="card">
-            <h3>
-              <span class="lang-en">Network Analysis of Chan Koans</span>
-              <span class="lang-zh">禅宗公案的语义网络分析</span>
-            </h3>
-            <p class="tag">
-              <span class="lang-en">Math · Data · Buddhism</span>
-              <span class="lang-zh">数学 · 数据 · 佛教</span>
-            </p>
-            <p class="lang-en">
-              A work-in-progress project using graph theory and text analysis to model
-              the semantic networks in classical Chan koan collections such as
-              <em>The Gateless Gate</em> and <em>Blue Cliff Record</em>.
-            </p>
-            <p class="lang-zh">
-              使用图论与文本分析方法，对《无门关》《碧岩录》等禅宗公案文本构建语义网络，
-              观察公案之间的关联结构与核心主题分布（进行中项目）。
-            </p>
-            <a href="#" class="card-link" target="_blank">
-              <span class="lang-en">Read more →</span>
-              <span class="lang-zh">查看详情 →</span>
-            </a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Research -->
-    <section id="research" class="section">
-      <div class="container">
-        <h2>
-          <span class="lang-en">Research & Writing</span>
-          <span class="lang-zh">学术与写作</span>
-        </h2>
-        <div class="section-grid">
-          <div>
-            <h3>
-              <span class="lang-en">Areas of Interest</span>
-              <span class="lang-zh">研究兴趣</span>
-            </h3>
-            <ul class="list">
-              <li class="lang-en">AI ethics and social impact</li>
-              <li class="lang-zh">人工智能伦理与社会影响</li>
-              <li class="lang-en">Modern Chinese & East Asian history</li>
-              <li class="lang-zh">中国与东亚近现代史</li>
-              <li class="lang-en">Buddhist thought and practice</li>
-              <li class="lang-zh">佛教思想与实践</li>
-              <li class="lang-en">Mathematics and quantitative methods</li>
-              <li class="lang-zh">数学与定量分析</li>
-            </ul>
-          </div>
-          <div>
-            <h3>
-              <span class="lang-en">Selected Works</span>
-              <span class="lang-zh">代表性作品</span>
-            </h3>
-            <ul class="list">
-              <li>
-                <strong>“From Graph Theory to Chan Koans”</strong><br />
-                <span class="lang-en">
-                  A methodological proposal for using network analysis to re-interpret
-                  classical Zen texts.
-                </span>
-                <span class="lang-zh">
-                  用网络分析重读禅宗经典的研究设想。
-                </span>
-              </li>
-              <li>
-                <strong>“Citizenship, Hukou, and Migrant Workers”</strong><br />
-                <span class="lang-en">
-                  Course essay on the interplay between citizenship, hukou制度, and
-                  rural-urban inequality in contemporary China.
-                </span>
-                <span class="lang-zh">
-                  探讨公民身份、户口制度与当代中国城乡不平等之间关系的课程论文。
-                </span>
-              </li>
-              <li>
-                <strong>“Compassion in the Landscape of Suffering”</strong><br />
-                <span class="lang-en">
-                  Reflection and response to contemporary works on mindfulness and compassion
-                  training.
-                </span>
-                <span class="lang-zh">
-                  关于正念与慈悲训练的阅读回应。
-                </span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience -->
-    <section id="experience" class="section section-alt">
-      <div class="container">
-        <h2>
-          <span class="lang-en">Experience</span>
-          <span class="lang-zh">经历</span>
-        </h2>
-        <div class="timeline">
-          <article class="timeline-item">
-            <h3>
-              <span class="lang-en">AI Research Intern · Artificial Intelligence for Entertainment</span>
-              <span class="lang-zh">AI 研究实习生 · 娱乐型人工智能项目</span>
-            </h3>
-            <p class="timeline-meta">Summer 20XX</p>
-            <p class="lang-en">
-              Conducted research on ethical risks of emotionally responsive AI, including
-              emotional over-reliance, narrative manipulation, and potential harms to
-              vulnerable users such as children and those forming their identities.
-            </p>
-            <p class="lang-zh">
-              分析情感对话 AI 及相关游戏的潜在风险，
-              关注情感依赖、叙事操控以及对儿童等易受影响人群的长期影响。
-            </p>
-          </article>
-
-          <article class="timeline-item">
-            <h3>
-              <span class="lang-en">Linyu School Funding Program · Co-founder</span>
-              <span class="lang-zh">邻育学堂资助计划 · 联合发起人</span>
-            </h3>
-            <p class="timeline-meta">20XX – Present</p>
-            <p class="lang-en">
-              Co-founded a program in Sichuan to support preschool-age left-behind children
-              and those from single-parent or divorced families, focusing on education
-              and care resources in rural areas.
-            </p>
-            <p class="lang-zh">
-              联合发起“四川邻育学堂”资助项目，为农村地区的学前留守儿童和单亲/离异家庭儿童
-              提供教育与照料支持，关注城乡发展不平衡与儿童成长环境。
-            </p>
-          </article>
-
-          <article class="timeline-item">
-            <h3>
-              <span class="lang-en">Student Leadership & Campus Activities</span>
-              <span class="lang-zh">学生领导力与校园活动</span>
-            </h3>
-            <p class="timeline-meta">Ongoing</p>
-            <p class="lang-en">
-              Active in student organizations, cultural programming, and academic communities,
-              with experience in budgeting, event planning, and cross-cultural communication.
-            </p>
-            <p class="lang-zh">
-              积极参与校园社团、文化活动与学术社群，积累了活动筹办、预算管理与跨文化沟通方面的经验。
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="section">
-      <div class="container">
-        <h2>
-          <span class="lang-en">Contact</span>
-          <span class="lang-zh">联系我</span>
-        </h2>
-        <p class="section-intro lang-en">
-          The easiest way to reach me is by email. You can also find me on GitHub or other platforms.
-        </p>
-        <p class="section-intro lang-zh">
-          联系我最便捷的方式是电子邮件，你也可以通过 GitHub 等平台找到我。
-        </p>
-
-        <div class="contact-grid">
-          <div>
-            <h3>
-              <span class="lang-en">Direct Contact</span>
-              <span class="lang-zh">直接联系</span>
-            </h3>
-            <ul class="list">
-              <li>
-                <strong class="lang-en">Email: </strong>
-                <strong class="lang-zh">邮箱：</strong>
-                <a href="mailto:youremail@example.com">youremail@example.com</a>
-              </li>
-              <li>
-                <strong>GitHub：</strong>
-                <a href="https://github.com/你的GitHub用户名" target="_blank">github.com/你的GitHub用户名</a>
-              </li>
-              <li class="lang-en">
-                <strong>Other:</strong> LinkedIn, WeChat, etc.
-              </li>
-              <li class="lang-zh">
-                <strong>其他：</strong> LinkedIn、微信等（可按需补充）
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h3>
-              <span class="lang-en">Short Note</span>
-              <span class="lang-zh">一点说明</span>
-            </h3>
-            <p class="lang-en">
-              You can fork this website’s repository on GitHub and see how it is built.
-              This page is intentionally kept simple and static so it loads fast and is easy to maintain.
-            </p>
-            <p class="lang-zh">
-              你可以在 GitHub 上 fork 本站的仓库，修改其中的文字与样式来做自己的主页。
-              整个页面是纯静态的 HTML + CSS，方便在 GitHub Pages 上部署，也方便长期维护。
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© <span id="year"></span> Qinghui Xiong. All rights reserved.</p>
-      <p class="footer-note">
-        <span class="lang-en">Built with plain HTML &amp; CSS · Deployed on GitHub Pages.</span>
-        <span class="lang-zh">使用纯 HTML 与 CSS 构建 · 部署于 GitHub Pages。</span>
-      </p>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
+        let initial = "en";
+        try {
+          const saved = localStorage.getItem("site-language");
+          initial = saved === "zh" || saved === "en" ? saved : (navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en");
+        } catch (_) {}
+        setLanguage(initial, false);
+        document.querySelectorAll("[data-set-language]").forEach((button) => button.addEventListener("click", () => setLanguage(button.dataset.setLanguage)));
+      })();
+    </script>
+  </body>
 </html>
