@@ -5,7 +5,6 @@
   --line: rgba(17, 18, 15, 0.18);
   --soft-line: rgba(17, 18, 15, 0.1);
   --blue: #315cff;
-  --acid: #d8ff42;
   --card: #e8e5dc;
   --max: 1240px;
 }
@@ -252,8 +251,8 @@ a {
 .english-signature span {
   width: 44px;
   height: 6px;
-  background: var(--acid);
-  border: 1px solid var(--ink);
+  background: var(--blue);
+  border: 1px solid var(--blue);
 }
 
 .hero-intro {
@@ -307,7 +306,9 @@ a {
 
 .button-ghost:hover,
 .button-ghost:focus-visible {
-  background: var(--acid);
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--paper);
 }
 
 .hero-art {
@@ -318,7 +319,7 @@ a {
   overflow: hidden;
   border: 1px solid var(--line);
   background: var(--blue);
-  box-shadow: 28px 28px 0 var(--acid);
+  box-shadow: 28px 28px 0 var(--ink);
 }
 
 .hero-portrait {
@@ -365,7 +366,7 @@ a {
   left: 28px;
   bottom: 24px;
   z-index: 4;
-  color: var(--acid);
+  color: var(--paper);
   font-size: clamp(4rem, 7vw, 6.6rem);
   font-weight: 900;
   letter-spacing: -0.16em;
@@ -380,8 +381,8 @@ a {
   z-index: 4;
   width: 78px;
   height: 78px;
-  border-top: 15px solid var(--acid);
-  border-right: 15px solid var(--acid);
+  border-top: 15px solid var(--blue);
+  border-right: 15px solid var(--blue);
   pointer-events: none;
 }
 
@@ -572,7 +573,8 @@ a {
 }
 
 .archive-card:nth-child(3) {
-  background: var(--acid);
+  background: var(--blue);
+  color: var(--paper);
 }
 
 .archive-card:hover {
@@ -588,31 +590,77 @@ a {
   padding-top: 0;
 }
 
-.publication-placeholder {
+.works-grid {
   display: grid;
-  grid-template-columns: 1fr 3fr 1fr;
-  gap: 28px;
-  align-items: center;
-  min-height: 190px;
-  padding: 30px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border-top: 1px solid var(--ink);
+  border-left: 1px solid var(--ink);
+}
+
+.work-card {
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+  padding: 30px;
+  border-right: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
+  color: var(--ink);
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.work-card:first-child {
+  background: var(--blue);
+  color: var(--paper);
+}
+
+.work-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  min-height: 260px;
+}
+
+.work-card:hover,
+.work-card:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateY(-4px);
+}
+
+.work-card:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.work-label,
+.work-action {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.68rem;
   letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.publication-placeholder p {
+.work-card h3 {
+  max-width: 520px;
+  margin: 54px 0 18px;
+  font-size: clamp(1.75rem, 3vw, 3.1rem);
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+.work-card p {
+  max-width: 500px;
   margin: 0;
-  font-family: Inter, "Helvetica Neue", "Noto Sans SC", "Microsoft YaHei", Arial, sans-serif;
-  font-size: clamp(1rem, 2.1vw, 1.65rem);
-  letter-spacing: -0.025em;
-  line-height: 1.45;
+  color: currentColor;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  opacity: 0.72;
 }
 
-.publication-placeholder span:last-child {
-  justify-self: end;
-  color: var(--blue);
+.work-action {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 44px;
+  border-top: 1px solid currentColor;
 }
 
 .card-topline {
@@ -750,8 +798,8 @@ a {
 }
 
 .pulse {
-  background: var(--acid);
-  box-shadow: 0 0 0 5px rgba(216, 255, 66, 0.16);
+  background: var(--paper);
+  box-shadow: 0 0 0 5px rgba(241, 238, 230, 0.18);
   animation: pulse 2s ease-in-out infinite;
 }
 
@@ -895,7 +943,7 @@ a {
     width: min(100%, 620px);
     justify-self: center;
     aspect-ratio: 1.12;
-    box-shadow: 18px 18px 0 var(--acid);
+    box-shadow: 18px 18px 0 var(--ink);
   }
 
   .manifesto {
@@ -922,12 +970,12 @@ a {
     min-height: 390px;
   }
 
-  .publication-placeholder {
+  .works-grid {
     grid-template-columns: 1fr;
   }
 
-  .publication-placeholder span:last-child {
-    justify-self: start;
+  .work-card:last-child:nth-child(odd) {
+    grid-column: auto;
   }
 
   .about,
@@ -1001,7 +1049,7 @@ a {
 
   .hero-art {
     aspect-ratio: 0.92;
-    box-shadow: 10px 10px 0 var(--acid);
+    box-shadow: 10px 10px 0 var(--ink);
   }
 
   .manifesto,
