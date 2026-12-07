@@ -955,7 +955,7 @@ a {
 /* Page-to-page navigation retains the original paper, ink and cobalt palette. */
 .site-root { min-height: 100svh; display: flex; flex-direction: column; }
 #main { flex: 1; }
-.nav a:is([aria-current="page"], [aria-current="location"]) { color: var(--blue); text-decoration: underline; text-underline-offset: 5px; }
+.nav a[aria-current="page"] { color: var(--blue); text-decoration: underline; text-underline-offset: 5px; }
 .nav-toggle { display: none; }
 .page-rail { width: min(calc(100% - 48px), var(--max)); margin: 24px auto 0; }
 .back-link, .inline-route { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; border-bottom: 1px solid currentColor; font-size: .83rem; font-weight: 700; }

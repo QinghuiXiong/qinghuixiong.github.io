@@ -83,7 +83,7 @@
     if(location.protocol!=="file:"){
       const url=new URL(location.href);
       if(currentDataset==="coarse")url.searchParams.delete("dataset");else url.searchParams.set("dataset",currentDataset);
-      history.replaceState(null,"",url);
+      history.replaceState(history.state,"",url);
     }
   });
   function readField(n,component){

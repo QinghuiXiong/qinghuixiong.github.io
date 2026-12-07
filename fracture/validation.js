@@ -6,9 +6,6 @@
     for (const node of document.querySelectorAll("[data-en-alt]")) node.alt = node.dataset.enAlt;
   }
 
-  const replay = new URL("experiment.html", location.href);
-  replay.search = new URLSearchParams({dataset:"cohesive", lang:atlasLang, from:"validation"});
-  document.getElementById("cohesive-replay").href = replay;
   const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
   const names = tabs.map(tab => tab.id.slice(4));
   function show(name) {
@@ -26,7 +23,7 @@
   }
   function select(name) {
     show(name);
-    if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+    if (location.hash !== "#" + name) history.replaceState(history.state, "", "#" + name);
   }
   for (const [i, tab] of tabs.entries()) {
     tab.addEventListener("click", () => select(names[i]));

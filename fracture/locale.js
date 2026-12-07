@@ -1,6 +1,7 @@
-/* Mirrors the host site's explicit language and saved preference. */
+/* Translate the scientific content using the project header's language. */
 (() => {
   const dictionary={
+    "跳到正文": "Skip to content",
     "查看实验验证": "View experimental validation",
     "2.5 mm 网格的 87 帧中，自由节点力密度残差最大为 9.67 × 10⁻⁸ N/mm³。浏览器中的位移取整至 0.01 µm。":"Across the 87 records on the 2.5 mm mesh, the maximum residual force density at a free node was 9.67 × 10⁻⁸ N/mm³. Displayed nodal values are rounded to 0.01 µm.",
     "2.50 mm · 平衡核验":"2.50 mm · equilibrium audit",
@@ -149,12 +150,8 @@
   "在 200 × 150 mm 的二维截面上按 2.5 mm 间距离散化，取 12.5 mm 作用半径，反力按 50 mm 厚度换算。根据 Face 1 上下边缘的相机位移依次加载，每次移除越过阈值的键后重新求平衡。": "The 200 × 150 mm section is discretized at 2.5 mm with a 12.5 mm horizon. Reactions use the 50 mm specimen thickness. The upper and lower Face 1 camera displacements drive each load step. Equilibrium is restored after every round of bond removal.",
   "回放中的色场是求解得到的节点位移，单位为 µm。放大显示沿用原计算网格。圆点表示离散损伤位置，实验位移场中的局部不连续才是用于判断实际开裂的观测依据。": "Replay colors encode solved nodal displacement in µm. Zoom preserves the computational grid. The points mark discrete model damage. Local discontinuities in the experimental displacement field provide the observational evidence for cracking."
 };
-  const explicit=new URLSearchParams(location.search).get("lang");
-  let saved;try{saved=localStorage.getItem("qx-language");}catch{}
-  const lang=[explicit,saved].find(l=>l==="en"||l==="zh") || (navigator.language.toLowerCase().startsWith("zh")?"zh":"en");
-  try{localStorage.setItem("qx-language",lang);}catch{}
+  const lang=document.documentElement.dataset.language;
   globalThis.atlasLang=lang;
-  document.documentElement.lang=lang==="zh"?"zh-CN":"en";
   globalThis.atlasT=text=>{
     if(lang==="zh")return text;
     if(dictionary[text]!==undefined)return dictionary[text];

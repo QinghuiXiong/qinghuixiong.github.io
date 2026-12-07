@@ -11,13 +11,8 @@
   let lastRoute = "";
 
   function showView() {
-    const section = location.hash.slice(1).split("/")[0];
-    const selected = viewLinks.some(link => link.dataset.view === section) ? section : "experiment";
     for (const link of viewLinks) {
-      const active = link.dataset.view === selected;
-      document.getElementById("panel-" + link.dataset.view).hidden = !active;
-      if (active) link.setAttribute("aria-current", "page");
-      else link.removeAttribute("aria-current");
+      document.getElementById("panel-" + link.dataset.view).hidden = !link.hasAttribute("aria-current");
     }
     if (location.hash === "#experiment/meadow-05" && lastRoute !== location.hash) {
       const camera = document.getElementById("camera");
@@ -44,10 +39,13 @@
     for (const entry of translations) entry.element.textContent = chinese ? entry.chinese : entry.english;
     for (const entry of ariaLabels) entry.element.setAttribute("aria-label", chinese ? entry.chinese : entry.english);
     photo.alt = chinese ? photo.dataset.zhAlt : englishAlt;
+    document.getElementById("site-root").dataset.language = chinese ? "zh" : "en";
+    document.title = document.getElementById("project-title").textContent + (chinese ? " — 熊清辉" : " — Qinghui Xiong");
+    document.querySelector('meta[name="description"]').content = document.querySelector(".camera-heading > p").textContent;
     window.dispatchEvent(new Event("camera-language"));
   }
 
-  window.addEventListener("site-language", translateLab);
+  window.addEventListener("project-language", translateLab);
   window.addEventListener("hashchange", showView);
   window.addEventListener("pageshow", showView);
   translateLab();

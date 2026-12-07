@@ -9,8 +9,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="lab.css">
   <title>Camera Graph Lab — Qinghui Xiong</title>
-  <script defer src="../translations.js"></script>
-  <script defer src="../site.js"></script>
+  <link rel="stylesheet" href="../project-nav.css">
+  <script defer src="../project-nav.js"></script>
   <script defer src="page.js"></script>
   <script defer src="data.js"></script>
   <script defer src="lab.js"></script>
@@ -18,41 +18,16 @@
   <script defer src="ablation.js"></script>
 </head>
 <body>
-  <div class="site-root" id="site-root" data-language="en" data-page="camera-graph" data-title-key="cameraTitle" data-description-key="cameraIntro">
-    <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
-    <header class="site-header">
-        <a class="brand" data-site-link href="../index.html" aria-label="Qinghui Xiong home">Q<span>X</span></a>
-        <nav class="nav" id="site-navigation" aria-label="Primary navigation">
-          <a data-site-link href="../profile.html" data-i18n="navResearch">Profile</a>
-          <a data-site-link href="../research.html" data-i18n="navRecord" aria-current="location">RESEARCH / WORKS</a>
-          <a data-site-link href="../experience.html" data-i18n="navExperience">Experience</a>
-          <a data-site-link href="../education.html" data-i18n="navAcademic">Education</a>
-          <a data-site-link href="../about.html" data-i18n="navProfile">About</a>
-          <a data-site-link href="../contact.html" data-i18n="navContact">Contact</a>
-        </nav>
-        <div class="header-actions">
-          <button type="button" class="nav-toggle" aria-controls="site-navigation" aria-expanded="false" data-i18n="navMenu">Menu</button>
-          <div class="language-switch" role="group" aria-label="Choose language">
-            <button type="button" class="is-active" aria-pressed="true" data-lang="en" data-set-language="en">EN</button>
-            <button type="button" aria-pressed="false" data-lang="zh" data-set-language="zh">中文</button>
-          </div>
-        </div>
-      </header>
+  <div class="site-root" id="site-root" data-language="en" data-page="camera-graph">
+    <a class="project-skip" href="#main" data-zh="跳到正文">Skip to main content</a>
+    <header class="project-header" data-project="camera"><a href="../research.html">← Research / Works</a></header>
     <main id="main" tabindex="-1">
-      <div class="page-rail"><a id="back" class="back-link" data-site-link href="../research.html"><span aria-hidden="true">←</span> <span data-i18n="navRecord">Research / Works</span></a></div>
       <div class="section-shell camera-content">
         <div class="section-heading camera-heading">
-          <div class="camera-discipline"><img src="../assets/math/camera-graph.svg" width="220" height="106" alt=""><span class="section-index" data-i18n="cameraLabel">Multiview geometry</span></div>
-          <h1 data-i18n="cameraTitle">Camera Graph Lab</h1>
+          <div class="camera-discipline"><img src="../assets/math/camera-graph.svg" width="220" height="106" alt=""><span class="section-index" data-zh="多视图几何">Multiview geometry</span></div>
+          <h1 id="project-title" data-zh="相机图实验室">Camera Graph Lab</h1>
           <p data-zh="我用 Meadow 场景中的 14 台相机做定位试验。我固定方向观测的数量，只改变相机的配对方式，比较两张图的位置误差。">I use 14 cameras from Meadow to study how the choice of camera pairs affects position estimates when the number of observations stays fixed.</p>
         </div>
-        <nav class="views" aria-label="Lab sections" data-zh-label="实验室页面">
-          <a data-view="demo" href="#demo" data-zh="Meadow 实例">Meadow study</a>
-          <a data-view="experiment" href="#experiment" aria-current="page" data-zh="配对试验">Paired trials</a>
-          <a data-view="ablation" href="#ablation" data-zh="删边分析">Edge removal</a>
-          <a data-view="benchmark" href="#benchmark" data-zh="求解器">Solvers</a>
-          <a data-view="method" href="#method" data-zh="方法与数据">Method &amp; data</a>
-        </nav>
         <section id="panel-demo" class="demo" aria-label="Meadow case study" data-zh-label="Meadow 案例">
           <div class="study-layout">
             <div class="study-intro">
@@ -147,8 +122,8 @@
     </main>
     <footer class="site-footer">
         <p>© 2026 QINGHUI XIONG · 熊清辉</p>
-        <p data-i18n="portfolio">ACADEMIC PORTFOLIO</p>
-        <a data-site-link href="../contact.html"><span data-i18n="footerContact">CONTACT</span> ↗</a>
+        <p>Camera Graph Lab</p>
+        <a href="#method" data-zh="方法与数据 →">Method &amp; data →</a>
       </footer>
   </div>
 </body>

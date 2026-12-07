@@ -1,4 +1,4 @@
-.portrait-signature,
+.portrait-book,
 .profile-glyph,
 .rail-glyph,
 .about-glyph,
@@ -18,12 +18,12 @@
   height: calc(100% - 37px);
   filter: none;
 }
-.portrait-signature {
+.portrait-book {
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 104px;
-  height: 26px;
+  width: auto;
+  height: 29px;
 }
 
 .site-root .archive-grid {
@@ -54,6 +54,7 @@
   justify-content: space-between;
 }
 .rail-glyph { width: 105px; height: 43px; }
+.rail-book { object-position: right center; }
 .about-glyph { width: min(100%,122px); height: auto; }
 
 .site-root .now-card {
@@ -89,7 +90,7 @@
 }
 @media (max-width:560px) {
   .rail-glyph { width: 76px; height: 34px; }
-  .portrait-signature { width: 78px; height: 19px; }
+  .portrait-book { height: 22px; }
   .hero-portrait .profile-photo { height: calc(100% - 26px); }
   .site-root .archive-grid { gap: 23px; }
 }
