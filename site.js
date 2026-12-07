@@ -55,8 +55,11 @@
     }
   }
   const internal = [...document.querySelectorAll('a[href]')]
-    .map(anchor => [anchor, anchor.getAttribute("href")])
-    .filter(([, href]) => /^(?:fracture\/)?[a-z]+\.html$/.test(href));
+    .map(anchor => {
+      const [path, section] = anchor.getAttribute("href").split("#");
+      return [anchor, path, section];
+    })
+    .filter(([, href]) => /^(?:(?:fracture|camera-graph)\/)?[a-z]+\.html$/.test(href));
   function preference() {
     try { return localStorage.getItem("qx-language"); } catch { return null; }
   }
@@ -87,10 +90,10 @@
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", String(active));
     });
-    for (const [anchor, path] of internal) {
+    for (const [anchor, path, section] of internal) {
       const query = new URLSearchParams({lang: next});
-      if (anchor !== back && !path.startsWith("fracture/")) query.set("via", page);
-      anchor.setAttribute("href", path + "?" + query);
+      if (anchor !== back && !path.includes("/")) query.set("via", page);
+      anchor.setAttribute("href", path + "?" + query + (section ? "#" + section : ""));
     }
   }
   const asked = params.get("lang");

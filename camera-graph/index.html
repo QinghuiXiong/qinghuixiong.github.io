@@ -1,178 +1,128 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101a25">
-<meta name="description" content="Explore how two equal-sized ETH3D camera graphs amplify direction noise differently.">
-<link rel="canonical" href="https://qinghuixiong.github.io/camera-graph/index.html">
-<title>Camera Graph Lab — Qinghui Xiong</title>
-<style>
-:root{color-scheme:dark;--bg:#101a25;--panel:#172638;--line:#405469;--ink:#f2f5f6;--muted:#b4c5d2;--blue:#91c9ed;--mint:#a0dfcb;--hot:#ffad88}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 Inter,system-ui,"Microsoft YaHei",sans-serif}a{color:var(--blue);text-underline-offset:4px}
-.wrap{width:min(1190px,calc(100% - 48px));margin:auto}h1,h2,h3,p,figure{margin:0}h2{font-size:1.45rem}h3{font-size:1.03rem}
-header{display:flex;align-items:center;gap:22px;min-height:66px;border-bottom:1px solid var(--line)}.mark{font-size:1.5rem;font-weight:800;letter-spacing:-.1em;color:var(--ink);text-decoration:none}.mark span{color:var(--blue)}header nav{display:flex;gap:18px;margin-right:auto}nav a{font-size:.92rem;text-decoration:none}
-.lang{display:flex;gap:4px}.lang button{min-width:44px}button,input,select{font:inherit;color:inherit}button,select{border:1px solid var(--line);padding:6px 10px;background:#111c28}button{cursor:pointer}button:hover,select:hover{border-color:var(--blue)}button[aria-pressed="true"],#play{background:var(--blue);color:var(--bg);border-color:var(--blue)}:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.intro{padding:48px 0 28px}.eyebrow{font:.90rem ui-monospace,monospace;color:var(--blue)}h1{font-size:clamp(2.4rem,7vw,4.65rem);line-height:1.08;letter-spacing:-.045em;margin:8px 0 13px}.intro p:last-child{max-width:710px;color:var(--muted);font-size:1.11rem}
-.lab{background:var(--panel);border:1px solid var(--line)}.controls{display:flex;align-items:end;flex-wrap:wrap;gap:13px 18px;padding:16px 19px}.control{display:grid;gap:4px}.slider{grid-template-columns:1fr auto;flex:1 1 235px;max-width:370px}.slider input{width:100%;grid-column:1/-1;accent-color:var(--blue);margin:0}.controls output,strong,.metric output,table b{font-variant-numeric:tabular-nums;font-family:ui-monospace,monospace}.check{display:flex;gap:5px;align-items:center;align-self:center}.check input{accent-color:var(--mint)}
-.panels{display:grid;grid-template-columns:1fr 1fr;background:var(--line);gap:1px;border-block:1px solid var(--line)}figure{background:#101a24;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 16px;background:var(--panel)}.panel-head p,.metric span{color:var(--muted);font-size:.82rem}.metric{text-align:right;white-space:nowrap}.metric output{font-size:1.35rem;display:block;color:var(--mint)}figure:nth-child(2) .metric output{color:var(--hot)}
-canvas{width:100%;height:clamp(225px,32vw,335px);display:block;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}canvas:focus-visible{outline-offset:-3px}figcaption{min-height:40px;padding:8px 16px;color:var(--muted);font-size:.87rem;border-top:1px solid var(--line)}
-.legend{display:flex;gap:9px 17px;flex-wrap:wrap;padding:12px 16px 4px;color:var(--muted);font-size:.88rem}.legend span:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;border:2px solid var(--mint)}.legend span:nth-child(2):before{background:var(--hot);border-color:var(--hot)}.legend span:nth-child(3):before{background:var(--blue);border:none;border-radius:0;width:13px;height:2px;vertical-align:middle}.help{padding:3px 16px 12px;color:var(--muted);font-size:.88rem}
-section.details{padding:36px 0;border-bottom:1px solid var(--line)}.details p{max-width:780px;margin:9px 0;color:var(--muted)}table{width:100%;max-width:900px;border-collapse:collapse;margin:15px 0}th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left}thead th{font-size:.85rem;color:var(--muted)}td{width:37%}.bar{display:inline-block;vertical-align:middle;width:calc(100% - 8ch);margin-right:.5rem;height:7px;background:#2b4055}.bar span{display:block;height:100%;background:var(--mint)}.bar .warm{background:var(--hot)}ul{padding-left:20px}.sources li{margin:5px 0}footer{padding:18px 0 32px;color:var(--muted)}
-@media(max-width:740px){.wrap{width:calc(100% - 26px)}.panels{grid-template-columns:1fr}canvas{height:clamp(230px,44vw,330px)}.intro{padding-top:32px}}
-@media(max-width:480px){header{gap:12px}header nav a:nth-child(2){display:none}.controls{padding:12px}.slider{max-width:none;flex-basis:100%}.bar{display:none}th,td{padding:8px 4px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1eee6">
+  <meta name="description" content="Explore how the choice of camera pairs affects position estimates in ETH3D Meadow.">
+  <link rel="canonical" href="https://qinghuixiong.github.io/camera-graph/index.html">
+  <link rel="stylesheet" href="lab.css">
+  <title>Camera Graph Lab — Qinghui Xiong</title>
+  <script defer src="page.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="lab.js"></script>
+  <script defer src="demo.js"></script>
+  <script defer src="ablation.js"></script>
 </head>
 <body>
-<header class="wrap"><a class="mark" href="../index.html" aria-label="Qinghui Xiong home">Q<span>X</span></a><nav aria-label="Project navigation"><a id="back" href="../research.html" data-copy="back">Research / Works</a><a href="#benchmark" data-copy="link">Solver comparison</a></nav><div class="lang" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" aria-pressed="false">中文</button></div></header>
-<main class="wrap">
-<section class="intro"><p class="eyebrow">ETH3D · MEADOW</p><h1 data-copy="title">Camera Graph Lab</h1><p data-copy="lead">The same 14 cameras and 38 measurements can yield very different pose estimates. Add matched direction noise to two edge selections from ETH3D Meadow.</p></section>
-<section class="lab" aria-label="Paired noise replay">
-<div class="controls"><div class="control slider"><label for="noise" data-copy="noise">Direction noise σ</label><output for="noise" id="noiseValue">1.00°</output><input type="range" id="noise" min="0" max="2" value="1" step="0.01"></div><div class="control"><label for="sample" data-copy="sample">Paired sample</label><select id="sample"></select></div><button type="button" id="play">Replay noise</button><button type="button" id="reset" data-copy="reset">Reset view</button><label class="check"><input type="checkbox" id="edges" checked><span data-copy="edges">Show edges</span></label></div>
-<div class="panels"><figure><div class="panel-head"><div><h3 data-copy="stable">Better-conditioned graph</h3><p><span data-copy="singular">Smallest singular value</span> <strong>0.23143</strong></p></div><div class="metric"><output id="rms0">2.40%</output><span data-copy="rms">Position RMSE</span></div></div><canvas id="plot0" role="img" tabindex="0" aria-describedby="plot-help"></canvas><figcaption id="detail0"></figcaption></figure><figure><div class="panel-head"><div><h3 data-copy="sensitive">More sensitive graph</h3><p><span data-copy="singular">Smallest singular value</span> <strong>0.05655</strong></p></div><div class="metric"><output id="rms1">13.57%</output><span data-copy="rms">Position RMSE</span></div></div><canvas id="plot1" role="img" tabindex="0" aria-describedby="plot-help"></canvas><figcaption id="detail1"></figcaption></figure></div>
-<div class="legend"><span data-copy="ref">Reference center</span><span data-copy="est">Estimated center</span><span data-copy="unique">Edge present in one graph</span></div><p class="help" id="plot-help" data-copy="help">Drag or use arrow keys to rotate both views. Click a camera or press Enter to select one.</p>
-<noscript><p class="help">Enable JavaScript to replay the camera estimates.</p></noscript>
-</section>
-<section class="details" id="benchmark"><h2 data-copy="benchmark">Four solver comparison</h2><p data-copy="stats">Median position RMSE across 12 paired trials at 1° noise, as a percentage of the reference layout RMS radius.</p><table><thead><tr><th scope="col" data-copy="solver">Solver</th><th scope="col" data-copy="stable">Better-conditioned graph</th><th scope="col" data-copy="sensitive">More sensitive graph</th></tr></thead><tbody id="results"></tbody></table><a id="download" download="camera-graph-summary.csv" data-copy="download">Download benchmark summary CSV</a></section>
-<section class="details"><h2 data-copy="method">Method and sources</h2><p data-copy="model">The animation replays first-order bearing solutions computed after removing translation and scale. In that linear model, doubling the input noise doubles the displacement. The four published solvers below the plots were evaluated offline.</p><p data-copy="condition">Both graphs are full rank after the gauge is removed. Their smallest singular values differ by a factor of about four, even though their camera and edge counts are identical.</p><ul class="sources"><li><a href="https://papers.neurips.cc/paper_files/paper/2023/hash/c62fe1daeb10814d33e5a33ba466ecaf-Abstract-Conference.html">Manam &amp; Govindu · Sensitivity in Translation Averaging</a></li><li><a href="https://arxiv.org/abs/2511.02329">Li, Shi &amp; Lerman · Cycle-Sync</a></li><li><a href="https://www.eth3d.net/datasets">Schöps et al. · ETH3D Multiview Stereo</a></li><li><a href="https://github.com/sli743/Cycle-Sync/tree/d08f2b2d9e278142f8fde1819b5ae5b2718b2246/Cycle-Sync-Python/data/real_precomputed">Cycle-Sync · Preprocessed ETH3D camera graph</a></li></ul><p data-copy="license">Camera positions were centered and rescaled from ETH3D Meadow. The original dataset is CC BY-NC-SA 4.0.</p><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></section>
-</main>
-<footer class="wrap">Qinghui Xiong · 熊清辉</footer>
-<script>
-(function cameraGraph(data, encoded, labels) {
- const $ = id => document.getElementById(id);
- const dataBytes = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
- const increments = new DataView(dataBytes.buffer);
- const common = new Set(data.graphs[0].filter(edge => data.graphs[1].includes(edge)));
- const methods = ['stable','sensitive'];
- const panels = [0,1].map(i => ({canvas:$('plot'+i), metric:$('rms'+i), detail:$('detail'+i), marks:[]}));
- const radius = Math.max(...data.centers.map(p => Math.hypot(...p))) * 1.23;
- const noise = $('noise'), sample = $('sample'), edges = $('edges'), play = $('play');
- let language = 0, yaw = .36, pitch = -.36, selected = -1, animation = 0, redraw = 0;
- const tr = key => labels[key][language];
- const percent = value => (100 * value).toFixed(2) + '%';
- function refresh() {
-   if (redraw) return;
-   redraw = requestAnimationFrame(() => { redraw=0; panels.forEach(draw); });
- }
- function draw(panel, graph) {
-   const canvas=panel.canvas, w=canvas.clientWidth, h=canvas.clientHeight;
-   if (!w || !h) return;
-   const dpi=Math.min(2,devicePixelRatio || 1), ctx=canvas.getContext('2d');
-   if(canvas.width!==Math.round(w*dpi)) canvas.width=Math.round(w*dpi);
-   if(canvas.height!==Math.round(h*dpi)) canvas.height=Math.round(h*dpi);
-   ctx.setTransform(dpi,0,0,dpi,0,0); ctx.clearRect(0,0,w,h);
-   const span=Math.min(w,h)*.45/radius, cy=Math.cos(yaw), sy=Math.sin(yaw), cp=Math.cos(pitch), sp=Math.sin(pitch);
-   function project(point) {
-     const [a,b,c]=data.axes.map(axis=>axis.reduce((s,x,k)=>s+x*point[k],0));
-     return [w/2+(cy*a+sy*c)*span,h/2-(cp*b-sp*(-sy*a+cy*c))*span];
-   }
-   const level=Number(noise.value), seed=Number(sample.value), shift=[];
-   $('noiseValue').textContent=level.toFixed(2)+'°';
-   const base=data.centers.map(project);
-   const fit=data.centers.map((point,n)=>{
-     const idx=((graph*12+seed)*data.centers.length+n)*6;
-     const d=point.map((_,i)=>increments.getInt16(idx+i*2,true)*data.displacementUnit*level);
-     shift.push(Math.hypot(...d));
-     return project(point.map((x,i)=>x+d[i]));
-   });
-   panel.metric.textContent=percent(level*data.rms[graph][seed]);
-   const k=selected<0?shift.indexOf(Math.max(...shift)):selected;
-   panel.detail.textContent=tr(selected<0?'max':'selected')+' · '+tr('camera')+' '+(k+1)+' · '+percent(shift[k]);
-   panel.marks=base.map((point,i)=>[point,fit[i]]);
-   function segment(a,b) {ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);}
-   ctx.beginPath();ctx.strokeStyle='#2a3d50';ctx.lineWidth=.65;
-   for(let x=w/2%26;x<w;x+=26) segment([x,0],[x,h]);
-   for(let y=h/2%26;y<h;y+=26) segment([0,y],[w,y]);
-   ctx.stroke();
-   if(edges.checked) [true,false].forEach(shared=>{
-     ctx.beginPath();ctx.lineWidth=shared ? .8 : 1.25;ctx.strokeStyle=shared?'#52728c80':'#91c9edb0';
-     data.graphs[graph].filter(e=>common.has(e)===shared).forEach(e=>{const [a,b]=data.edges[e];segment(base[a],base[b]);});ctx.stroke();
-   });
-   function point(p,r,fill,stroke) {ctx.beginPath();ctx.arc(p[0],p[1],r,0,2*Math.PI);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.5;ctx.stroke();}}
-   for(let i=0;i<base.length;i++) {
-     const a=base[i],b=fit[i],focus=i===selected;
-     const length=Math.hypot(b[0]-a[0],b[1]-a[1]);
-     if(length>1.5){
-       ctx.beginPath();ctx.strokeStyle='#ffad88';ctx.lineWidth=focus?2.5:1.25;segment(a,b);
-       if(length>9){const angle=Math.atan2(b[1]-a[1],b[0]-a[0]);for(const offset of [-.55,.55])segment(b,[b[0]-6*Math.cos(angle+offset),b[1]-6*Math.sin(angle+offset)]);}
-       ctx.stroke(); point(b,focus?4.8:3,'#ffad88');
-     }
-     point(a,focus?6.8:4,'#111c28',focus?'white':'#a0dfcb');
-     if(focus){ctx.fillStyle='white';ctx.font='bold 12px monospace';ctx.fillText(String(i+1),a[0]+9,a[1]-7);}
-   }
- }
- function chooseLanguage(index) {
-   language=index; const lang=index?'zh':'en'; document.documentElement.lang=index?'zh-CN':'en';
-   document.title=tr('title')+' — Qinghui Xiong';
-   document.querySelectorAll('[data-copy]').forEach(el=>el.textContent=tr(el.dataset.copy));
-   document.querySelectorAll('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.lang===lang)));
-   panels.forEach((p,i)=>p.canvas.setAttribute('aria-label',tr(methods[i])+'. '+tr('help')));
-   $('back').href='../research.html?lang='+lang;
-   play.textContent=tr(animation?'stop':'play');
-   try {localStorage.setItem('qx-language',lang); const target=new URL(location.href);target.searchParams.set('lang',lang);history.replaceState(null,'',target);} catch {}
-   refresh();
- }
- function rotate(dx,dy){yaw+=dx;pitch=Math.max(-1.38,Math.min(1.38,pitch+dy));refresh();}
- for(const panel of panels){
-   const canvas=panel.canvas; let pointer;
-   canvas.onpointerdown=event=>{
-     if(event.button!==0)return;
-     pointer={id:event.pointerId,x:event.clientX,y:event.clientY,travel:0};canvas.setPointerCapture(event.pointerId);
-   };
-   canvas.onpointermove=event=>{
-     if(!pointer||pointer.id!==event.pointerId)return;
-     const dx=event.clientX-pointer.x,dy=event.clientY-pointer.y;
-     pointer.travel+=Math.hypot(dx,dy);if(pointer.travel>4)rotate(dx*.012,dy*.012);
-     pointer.x=event.clientX;pointer.y=event.clientY;
-   };
-   canvas.onpointerup=event=>{
-     if(!pointer||pointer.id!==event.pointerId)return;
-     if(pointer.travel<=4){
-       const box=canvas.getBoundingClientRect(),x=event.clientX-box.left,y=event.clientY-box.top;
-       let distance=13, found=-1;
-       panel.marks.forEach((pair,i)=>pair.forEach(p=>{const d=Math.hypot(x-p[0],y-p[1]);if(d<distance){found=i;distance=d;}}));
-       selected=selected===found?-1:found;refresh();
-     }
-     pointer=null;
-   };
-   canvas.onpointercancel=()=>{pointer=null;};
-   canvas.onkeydown=event=>{
-     const d={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.15],ArrowDown:[0,.15]}[event.key];
-     if(d){event.preventDefault();rotate(...d);}
-     else if(event.key==='Enter'||event.key===' '){event.preventDefault();selected=(selected+1)%data.centers.length;refresh();}
-   };
- }
- function updatePlay(){play.textContent=tr(animation?'stop':'play');play.setAttribute('aria-pressed',String(Boolean(animation)));}
- function stop(){if(animation)cancelAnimationFrame(animation);animation=0;updatePlay();}
- play.onclick=()=>{
-   if(animation){stop();return;}
-   const end=Number(noise.value)||1;
-   if(matchMedia('(prefers-reduced-motion: reduce)').matches){noise.value=end;refresh();return;}
-   const start=performance.now();
-   function step(now){
-     const time=Math.min((now-start)/1200,1);noise.value=(time*end).toFixed(2);refresh();
-     if(time<1)animation=requestAnimationFrame(step);else stop();
-   }
-   animation=requestAnimationFrame(step);updatePlay();
- };
- noise.oninput=()=>{stop();refresh();};sample.onchange=refresh;edges.onchange=refresh;
- $('reset').onclick=()=>{yaw=.36;pitch=-.36;selected=-1;refresh();};
- document.querySelectorAll('[data-lang]').forEach(button=>button.onclick=()=>chooseLanguage(button.dataset.lang==='zh'?1:0));
- for(let i=0;i<12;i++){const option=document.createElement('option');option.value=i;option.textContent=i+1;sample.append(option);}
- for(const [name,...values] of data.benchmark){
-   const row=document.createElement('tr');const th=document.createElement('th');th.scope='row';th.textContent=name;row.append(th);
-   values.forEach((value,i)=>{const cell=document.createElement('td'), track=document.createElement('span'), fill=document.createElement('span'), number=document.createElement('b');
-     track.className='bar';track.setAttribute('aria-hidden','true');fill.style.width=(100*value/.35)+'%';fill.className=i?'warm':'';track.append(fill);number.textContent=percent(value);cell.append(track,number);row.append(cell);});
-   $('results').append(row);
- }
- const csv='solver,well_conditioned_rmse_ratio,sensitive_rmse_ratio\n'+data.benchmark.map(row=>row.join(',')).join('\n')+'\n';
- $('download').href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
- if(window.ResizeObserver){const observer=new ResizeObserver(refresh);panels.forEach(panel=>observer.observe(panel.canvas));}
- addEventListener('resize',refresh);
- let preference='';try{preference=localStorage.getItem('qx-language')||'';}catch{}
- const requested=new URLSearchParams(location.search).get('lang');
- chooseLanguage((requested||preference||navigator.language).startsWith('zh')?1:0);
-})({"centers":[[0.242031,-0.202313,0.008335],[0.076782,-0.485935,0.018935],[0.337043,0.098982,0.003795],[-0.401756,-0.903636,0.054132],[0.780313,1.357273,-0.038622],[-0.26769,-0.837502,0.049811],[0.654379,1.09231,-0.033802],[0.849525,0.810537,-0.032454],[-1.275735,0.01527,-0.057797],[0.211363,-0.079084,0.01475],[0.727182,1.136152,-0.036668],[-0.735068,-0.318156,-0.024554],[-0.466352,-0.797257,0.047399],[-0.732017,-0.886642,0.026741]],"edges":[[0,1],[0,2],[0,3],[0,5],[0,7],[0,8],[0,9],[0,11],[0,12],[0,13],[1,2],[1,3],[1,5],[1,6],[1,7],[1,8],[1,9],[1,10],[1,11],[1,12],[1,13],[2,3],[2,5],[2,7],[2,8],[2,9],[2,10],[2,11],[2,12],[3,5],[3,8],[3,11],[3,12],[3,13],[4,6],[4,7],[4,9],[4,10],[4,13],[5,7],[5,9],[5,12],[6,7],[6,9],[6,10],[7,8],[7,9],[7,10],[7,11],[8,9],[8,11],[9,11],[9,12],[10,11],[11,13]],"graphs":[[2,6,7,9,11,12,13,17,18,19,20,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,38,39,41,42,43,44,47,48,49,51,53,54],[0,1,2,3,4,5,6,8,10,11,13,14,15,16,18,22,23,25,26,27,28,29,30,33,34,36,38,39,40,43,46,48,49,50,51,52,53,54]],"axes":[[-0.610136,-0.791915,0.024589],[0.791241,-0.607427,0.070497],[-0.040892,0.062469,0.997209]],"sigma":[0.231434,0.056551],"expected":[0.026763,0.117798],"benchmark":[["Cycle-Sync",0.0352725,0.3026175],["LUD",0.0358505,0.105552],["ShapeFit",0.0286315,0.1208425],["BATA",0.081514,0.3313475]],"rms":[[0.024001,0.016588,0.016004,0.019204,0.031353,0.032988,0.021029,0.016056,0.040658,0.03795,0.018849,0.030968],[0.135656,0.103393,0.155503,0.121385,0.180264,0.052623,0.148302,0.048139,0.104716,0.159372,0.079596,0.067644]],"displacementUnit":0.000015707799000898447},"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",{"title":["Camera Graph Lab","相机图实验室"],"back":["Research / Works","研究与作品"],"link":["Solver comparison","算法对比"],"lead":["The same 14 cameras and 38 measurements can yield very different pose estimates. Add matched direction noise to two edge selections from ETH3D Meadow.","相同的 14 台相机和 38 条方向观测，也会得到很不一样的定位结果。给 ETH3D Meadow 的两组观测边加入同批噪声，看看相机位置如何偏移。"],"noise":["Direction noise σ","方向噪声 σ"],"sample":["Paired sample","配对噪声样本"],"play":["Replay noise","回放加噪"],"stop":["Stop replay","停止回放"],"reset":["Reset view","重置视角"],"edges":["Show edges","显示观测边"],"stable":["Better-conditioned graph","条件较好的图"],"sensitive":["More sensitive graph","对噪声更敏感的图"],"singular":["Smallest singular value","最小奇异值"],"rms":["Position RMSE","定位 RMSE"],"ref":["Reference center","参考位置"],"est":["Estimated center","估计位置"],"unique":["Edge present in one graph","仅出现在一张图的边"],"help":["Drag or use arrow keys to rotate both views. Click a camera or press Enter to select one.","拖动或用方向键同步旋转。点选相机，或按回车键切换选中的相机。"],"max":["Largest shift","最大位移"],"selected":["Selected shift","选中相机位移"],"camera":["Camera","相机"],"benchmark":["Four solver comparison","四种定位算法对比"],"solver":["Solver","求解器"],"stats":["Median position RMSE across 12 paired trials at 1° noise, as a percentage of the reference layout RMS radius.","方向噪声为 1° 时，取 12 次配对实验的定位 RMSE 中位数。单位是参考相机布局均方根半径的百分比。"],"method":["Method and sources","方法与来源"],"model":["The animation replays first-order bearing solutions computed after removing translation and scale. In that linear model, doubling the input noise doubles the displacement. The four published solvers below the plots were evaluated offline.","画面回放的是去除平移与尺度后求得的一阶方向方程解。在这个线性模型中，噪声加倍会使位移加倍。图下四种已发表算法的结果来自离线评测。"],"condition":["Both graphs are full rank after the gauge is removed. Their smallest singular values differ by a factor of about four, even though their camera and edge counts are identical.","去掉平移与尺度后，两张图都满秩。虽然相机数和边数相同，两张图的最小奇异值仍相差约四倍。"],"license":["Camera positions were centered and rescaled from ETH3D Meadow. The original dataset is CC BY-NC-SA 4.0.","相机位置来自 ETH3D Meadow，并经过中心化和缩放。原始数据采用 CC BY-NC-SA 4.0。"],"download":["Download benchmark summary CSV","下载算法对比汇总 CSV"]});
-</script>
+  <a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
+  <header class="mast wrap">
+    <a class="mark" data-site-link href="../index.html" aria-label="Qinghui Xiong home" data-zh-label="熊清辉主页">Q<span>X</span></a>
+    <a class="back" id="back" data-site-link href="../research.html"><span aria-hidden="true">←</span> <span data-zh="研究与作品">Research / Works</span></a>
+    <div class="languages" role="group" aria-label="Language" data-zh-label="语言"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button></div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <div class="intro">
+      <div><p class="discipline" data-zh="多视几何 · ETH3D Meadow">Multiview geometry · ETH3D Meadow</p>
+        <h1 data-zh="相机图实验室">Camera Graph Lab</h1>
+        <p class="lead" data-zh="只知道相机之间的方向，能多准确地找回它们的位置？在同一组 14 台相机上，各取 38 条方向观测，给两张图加入配对噪声，比较它们的定位误差。">How accurately can you locate cameras from the directions between them? Take the same 14 cameras, choose 38 directions for each graph, and compare their position errors under paired perturbations.</p>
+      </div>
+      <img class="signature" src="../assets/math/camera-graph.svg" width="220" height="106" alt="">
+    </div>
+    <nav class="views" aria-label="Lab sections" data-zh-label="实验室页面">
+      <a data-view="demo" href="#demo" data-zh="Meadow 案例">Meadow demo</a>
+      <a data-view="experiment" href="#experiment" aria-current="page" data-zh="交互实验">Experiment</a>
+      <a data-view="ablation" href="#ablation" data-zh="单边消融">Edge ablation</a>
+      <a data-view="benchmark" href="#benchmark" data-zh="求解器对比">Solver benchmark</a>
+      <a data-view="method" href="#method" data-zh="方法与数据">Method &amp; data</a>
+    </nav>
+    <section id="panel-demo" class="demo" aria-label="Meadow case study" data-zh-label="Meadow 案例">
+      <div class="demo-heading"><h2 data-zh="相机 05 偏到了哪里？">What happened to camera 05?</h2>
+        <p data-zh="这些相机从不同位置拍下了 Meadow 的草坪和建筑。现在只用相机之间的方向来恢复位置。跟踪相机 05，看看哪条观测能帮我们把它定位得更准。">These cameras photographed the Meadow lawn and buildings from different viewpoints. Now try locating them using only the directions between cameras. Follow camera 05 to find out which observation helps pin down its position.</p></div>
+      <div class="demo-grid">
+        <div class="scene">
+          <figure><img src="meadow.jpg" alt="ETH3D Meadow panorama showing grass, trees and low buildings" data-zh-alt="ETH3D Meadow 全景预览，可见草地、树木和建筑" width="480" height="107">
+            <figcaption><span data-zh="场景预览">Scene preview</span> · <a href="https://www.eth3d.net/datasets">Schöps et al., ETH3D</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></figcaption></figure>
+          <div class="steps" aria-label="Demonstration steps" data-zh-label="演示步骤">
+            <a href="#demo" data-step="layout"><span>01</span> <strong data-zh="定位相机">Locate the cameras</strong></a>
+            <a href="#demo/noise" data-step="noise"><span>02</span> <strong data-zh="加入 1° 噪声">Add 1° noise</strong></a>
+            <a href="#demo/drop" data-step="drop"><span>03</span> <strong data-zh="移除 05–14 观测">Remove bearing 05–14</strong></a>
+          </div>
+        </div>
+        <figure class="demo-plot">
+          <svg viewBox="0 0 510 255" id="demo-plot" role="img"></svg>
+          <figcaption id="demo-plot-caption"></figcaption>
+        </figure>
+      </div>
+      <div class="demo-note"><div><h3 id="demo-observation"></h3><p id="demo-explanation"></p></div>
+        <div class="demo-actions"><a id="demo-replay" href="#experiment/meadow-05" data-zh="在实验中查看相机 05 →">Inspect camera 05 in the experiment →</a>
+          <a id="demo-edge" href="#ablation/sensitive/38" data-zh="检验 05–14 的作用 →">Test bearing 05–14 →</a></div></div>
+    </section>
+    <section id="panel-ablation" class="ablation reading" aria-label="Edge ablation" data-zh-label="单边消融">
+      <h2 data-zh="哪条观测最能约束位置？">Which bearing holds the layout together?</h2>
+      <p data-zh="从一张图中去掉一条方向观测，与保留全部 38 条边时比较。每条边的方向噪声在切平面的两个正交分量上独立，标准差均为 1°。这里给出一阶模型的预期均方根定位误差；误差很大时，数值只表示局部敏感程度。">Remove one observed bearing and compare the result with the intact 38-edge graph. Each tangent component has independent noise with a standard deviation of 1°. Values are predicted RMS position errors under a first-order model. Large values indicate local sensitivity and can exceed the range of the approximation.</p>
+      <div class="ab-controls"><div class="field"><label for="ablation-graph" data-zh="相机图">Camera graph</label><select id="ablation-graph"></select></div><div class="field"><label for="ablation-edge" data-zh="移除的观测">Removed bearing</label><select id="ablation-edge"></select></div></div>
+      <p id="ablation-status" role="status"></p><button id="ablation-retry" type="button" hidden>Retry</button>
+      <dl class="inspection ab-values"><div><dt data-zh="完整图的预期定位误差">Intact graph · predicted RMS</dt><dd id="ablation-baseline"></dd></div><div><dt data-zh="所选图的预期定位误差">Selected graph · predicted RMS</dt><dd id="ablation-current"></dd></div><div><dt data-zh="去除平移、尺度后的秩">Rank after fixing translation and scale</dt><dd id="ablation-rank"></dd></div></dl>
+      <div class="ab-charts"><figure><h3 data-zh="方向雅可比矩阵的奇异值">Bearing Jacobian spectrum</h3><svg id="ablation-spectrum" role="img"></svg></figure>
+        <figure><h3 data-zh="各相机的预期位移">Predicted displacement by camera</h3><svg id="ablation-cameras" role="img"></svg></figure></div>
+      <p id="ablation-camera-note"></p><h3 data-zh="影响最大的五条观测">Five most consequential removals</h3><ol id="ablation-top"></ol>
+      <p><span data-zh="使用 Python 复算两张基准图和全部 76 种单边删除结果。将脚本与几何数据放在同一目录，安装 NumPy，再运行">Reproduce both baselines and all 76 single-edge removals. Put the script and geometry in one directory, install NumPy and run</span> <code>python rigidity.py</code>.</p>
+      <div class="demo-actions"><a href="rigidity.py" download>rigidity.py</a><a href="data.js" download>data.js</a><a href="rigidity.json" download>rigidity.json</a></div>
+    </section>
+    <section id="panel-experiment" aria-label="Interactive experiment" data-zh-label="交互实验">
+      <noscript><p>Enable JavaScript for the interactive experiment. 请启用 JavaScript 以查看交互实验。</p></noscript>
+      <div class="instrument">
+        <div class="toolbar">
+          <div class="field range primary"><label for="noise" data-zh="方向噪声 σ">Direction noise σ</label><output id="noiseValue" for="noise">1.00°</output><input type="range" id="noise" min="0" max="2" value="1" step="0.01"></div>
+          <div class="field"><label for="sample" data-zh="配对试验">Paired trial</label><select id="sample"></select></div>
+          <button type="button" id="play">Replay noise</button>
+        </div>
+        <div class="panels">
+          <figure><div class="panel-head"><div><h2 data-zh="条件较好的图">Better-conditioned graph</h2><p><span data-zh="最小奇异值">Smallest singular value</span> <b>0.23143</b></p></div><div class="metric"><span data-zh="定位 RMSE">Position RMSE</span><output id="rms0">2.40%</output></div></div>
+            <canvas id="plot0" tabindex="0" role="img" aria-label="Better-conditioned camera graph" data-zh-label="条件较好的相机图" aria-describedby="plot-help detail0"></canvas><figcaption id="detail0"></figcaption></figure>
+          <figure><div class="panel-head"><div><h2 data-zh="噪声更敏感的图">More sensitive graph</h2><p><span data-zh="最小奇异值">Smallest singular value</span> <b>0.05655</b></p></div><div class="metric"><span data-zh="定位 RMSE">Position RMSE</span><output id="rms1">13.57%</output></div></div>
+            <canvas id="plot1" tabindex="0" role="img" aria-label="More sensitive camera graph" data-zh-label="对噪声更敏感的相机图" aria-describedby="plot-help detail1"></canvas><figcaption id="detail1"></figcaption></figure>
+        </div>
+        <div class="legend"><span class="ref" data-zh="参考中心">Reference center</span><span class="est" data-zh="估计中心">Estimated center</span><span class="shared" data-zh="共有边">Shared edge</span><span class="unique" data-zh="独有边">Graph-specific edge</span></div>
+        <p class="help" id="plot-help" data-zh="拖动任一图或用方向键同步旋转。点选相机可对照两图中的位移，也可以用下方菜单选择。误差以参考布局的均方根半径为单位，显示为百分比。">Drag either plot or use the arrow keys to rotate both views. Pick a camera in the plot or menu to compare its displacement. Errors are percentages of the reference layout’s RMS radius.</p>
+        <div class="view-controls">
+          <div class="field"><label for="camera" data-zh="查看相机">Inspect camera</label><select id="camera"><option value="-1">Automatic</option></select></div>
+          <div class="field"><label for="edge-mode" data-zh="显示观测边">Visible edges</label><select id="edge-mode"><option value="all" data-zh="全部 38 条">All 38</option><option value="shared" data-zh="共有的 24 条">Shared 24</option><option value="unique" data-zh="各自独有的 14 条">Graph-specific 14</option><option value="none" data-zh="隐藏观测边">Hide edges</option></select></div>
+          <div class="field range"><label for="zoom" data-zh="缩放">Zoom</label><output id="zoomValue" for="zoom">1.0×</output><input type="range" id="zoom" min="1" max="2.5" value="1" step="0.1"></div>
+          <button type="button" id="reset" data-zh="重置视角">Reset view</button>
+        </div>
+        <dl class="inspection">
+          <div><dt data-zh="当前相机">Inspection</dt><dd id="selection-name"></dd></div>
+          <div><dt data-zh="条件较好的图">Better-conditioned graph</dt><dd id="selection0"></dd></div>
+          <div><dt data-zh="噪声更敏感的图">More sensitive graph</dt><dd id="selection1"></dd></div>
+        </dl>
+      </div>
+      <section class="trials"><h2 data-zh="12 次配对试验">Twelve paired trials</h2><p data-zh="每一列对应一次试验。选择一列，即可在上方查看同一噪声样本下的两组定位结果。">Each column is one trial. Select a column to inspect the two reconstructions for that noise sample.</p>
+        <div class="trial-key"><span data-zh="条件较好">Better-conditioned</span><span data-zh="更敏感">More sensitive</span></div>
+        <div id="trial-grid" role="group" aria-label="Select paired trial" data-zh-label="选择配对试验"></div><p id="trial-caption"></p>
+      </section>
+    </section>
+    <section id="panel-benchmark" class="reading" aria-labelledby="benchmark-title">
+      <h2 id="benchmark-title" data-zh="四种求解器的定位误差">Position error across four solvers</h2>
+      <p data-zh="在 1° 方向噪声下，分别运行四种求解器，并取 12 次配对试验的定位均方根误差中位数。数值越小，估计位置越接近参考布局。这组离线数据在调节交互实验时保持固定。">Each solver was evaluated at 1° direction noise. The table gives its median position RMSE over 12 paired trials, as a percentage of the reference layout’s RMS radius. Lower values indicate closer agreement. These offline measurements stay fixed as you adjust the experiment.</p>
+      <table><thead><tr><th scope="col" data-zh="求解器">Solver</th><th scope="col" data-zh="条件较好的图">Better-conditioned graph</th><th scope="col" data-zh="噪声更敏感的图">More sensitive graph</th></tr></thead><tbody id="results"></tbody></table>
+      <a class="download" id="download" download="camera-graph-summary.csv" data-zh="下载汇总数据（CSV）">Download summary (CSV)</a>
+    </section>
+    <section id="panel-method" class="reading" aria-labelledby="method-title">
+      <h2 id="method-title" data-zh="从方向观测估计相机位置">Estimating camera positions from bearings</h2>
+      <p data-zh="每个节点代表 ETH3D Meadow 中的一台相机，每条边代表一对相机之间的一次方向观测。两张图拥有相同的 14 个参考中心，每张图有 38 条边，其中 24 条共有、14 条各自独有。这样可以固定场景和观测数量，观察改变相机配对会怎样影响定位。">Each node represents a camera in ETH3D Meadow. An edge represents an observed direction between a pair of cameras. Both graphs use the same 14 reference centers and 38 edges, with 24 edges in common and 14 specific to each graph. This holds the scene and measurement count fixed while changing which cameras constrain one another.</p>
+      <h3 data-zh="噪声如何变成位置误差">How noise becomes position error</h3>
+      <p data-zh="整体平移或统一缩放相机布局都不改变相机间的方向。固定这两个自由度后，两张图的线性系统均满秩。较小的最小奇异值意味着，沿特定方向的微小观测扰动可能引起更大的定位偏差。实际误差也取决于该次试验的噪声方向。">Translating or uniformly rescaling the layout preserves its bearings. After fixing translation and scale, both linear systems have full rank. A smaller minimum singular value permits larger position errors for perturbations in particular directions. The error in any one trial also depends on the direction of its noise.</p>
+      <p data-zh="交互视图回放预计算的一阶位移。对同一试验，把噪声幅度加倍，模型给出的位移也加倍。可以前后切换试验查看这种敏感性。旋转、缩放和筛选观测边均只影响显示。求解器对比页单独给出四种算法在 1° 下的离线评测。">The experiment replays precomputed first-order displacements. Within a trial, doubling the noise doubles the displacement in this linear approximation. Switching trials changes the perturbation direction. Rotation, zoom and edge filters affect only the view. The solver benchmark reports separate offline evaluations at 1°.</p>
+      <h3 data-zh="数据与参考文献">Data and references</h3><ul class="sources">
+        <li><a href="https://www.eth3d.net/datasets">Schöps et al. · ETH3D Multiview Stereo</a></li>
+        <li><a href="https://github.com/sli743/Cycle-Sync/tree/d08f2b2d9e278142f8fde1819b5ae5b2718b2246/Cycle-Sync-Python/data/real_precomputed">Cycle-Sync · Preprocessed camera data</a></li>
+        <li><a href="https://papers.neurips.cc/paper_files/paper/2023/hash/c62fe1daeb10814d33e5a33ba466ecaf-Abstract-Conference.html">Manam &amp; Govindu · Sensitivity in Translation Averaging</a></li>
+        <li><a href="https://arxiv.org/abs/2511.02329">Li, Shi &amp; Lerman · Cycle-Sync</a></li></ul>
+      <p><span data-zh="此处的参考相机位置经过中心化和缩放。ETH3D 数据许可为">Reference centers are centered and rescaled. ETH3D data are licensed under</span> <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+    </section>
+  </main>
+  <footer class="wrap"><span>Qinghui Xiong · 熊清辉</span><a data-site-link href="../research.html"><span aria-hidden="true">←</span> <span data-zh="研究与作品">Research / Works</span></a></footer>
 </body>
 </html>

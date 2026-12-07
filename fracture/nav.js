@@ -21,9 +21,16 @@
       const url=new URL(location.href);url.searchParams.set("lang",b.dataset.language);location.replace(url);
     });
   }
-  if(prior && document.referrer){
-    const from=new URL(document.referrer),expected=new URL(prior+".html",location.href);
-    if(from.origin===expected.origin && from.pathname===expected.pathname && from.searchParams.get("lang")===atlasLang)
-      mast.querySelector(".back").addEventListener("click",e=>{if(history.length>1){e.preventDefault();history.back();}});
+  if (document.referrer) {
+    const from = new URL(document.referrer);
+    const expected = new URL(previous, location.href);
+    if (from.origin === expected.origin && from.pathname === expected.pathname && from.searchParams.get("lang") === atlasLang) {
+      mast.querySelector(".back").addEventListener("click", event => {
+        if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && history.length > 1) {
+          event.preventDefault();
+          history.back();
+        }
+      });
+    }
   }
 })();
