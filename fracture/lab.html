@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>互动模拟台 · Fracture Atlas</title><link rel="stylesheet" href="style.css"><script defer src="locale.js"></script><script defer src="nav.js"></script><script defer src="engine.js"></script><script defer src="drawing.js"></script><script defer src="lab.js"></script></head><body data-page="lab"><header id="mast"></header>
+<main class="wrap inner"><div class="page-head"><div><p class="eyebrow"><i></i> LIVE SIMULATOR</p><h1>互动模拟台<span>.</span></h1></div><a class="next" href="experiment.html">对照真实试验 ↗</a></div>
+<div class="workgrid"><section class="scope"><div class="instrument-head"><span><b class="dot green"></b> <span id="simStatus">正在计算</span></span><span>2D · 弹簧格点</span></div>
+<div class="stage"><canvas id="labCanvas" aria-label="双缺口格点试件。拖动上夹具施加加载，也可使用右侧滑块。" role="img"></canvas></div>
+<div class="instrument-foot"><span class="scale"><i></i> 拉伸比 0 → 1</span><span><b class="dash"></b> 断键</span><span class="units">坐标 / mm</span></div></section>
+<aside class="panel controls"><div class="panel-title"><h2>加载控制</h2><button id="reset" class="minimal">↺ 重置</button></div>
+<p class="hint">拖动上夹具，或调整下方滑块。</p>
+<div class="presets" aria-label="加载预设"><button data-preset="tension">拉伸</button><button data-preset="shear">剪切</button><button data-preset="mixed">偏心拉伸</button></div>
+<div id="sliders"></div><div class="live-stats"><div><small>累计断键</small><strong id="lost">0</strong></div><div><small>最大拉伸比</small><strong id="level">0.00</strong></div></div>
+<div class="buttonrow"><button id="ramp" class="button hot">自动加载 ▷</button><button id="pause" class="button quiet">暂停</button></div><p class="fine">加载量已归一化。卸载保留断键，切换预设会重置试件。</p></aside></div></main></body></html>
