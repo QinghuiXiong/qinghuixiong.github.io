@@ -37,6 +37,7 @@
     })
   ));
   const radius = Math.max(...data.centers.map(p => Math.hypot(...p))) * 1.23;
+  const rmsRadius = Math.sqrt(data.centers.reduce((sum, point) => sum + Math.hypot(...point) ** 2, 0) / cameraCount);
   const maximumRms = Math.max(...data.rms.flat()) * Number(noise.max);
   const stripCeiling = Math.ceil(maximumRms * 10) / 10;
   const startingYaw = 0.36;
@@ -87,7 +88,7 @@
   camera.value = '-1';
 
   function refreshLanguage() {
-    camera.options[0].textContent = local('Automatic · largest shift', '自动 · 最大位移');
+    camera.options[0].textContent = local('Largest shift', '最大位移');
     for (let i = 0; i < cameraCount; i++) camera.options[i + 1].textContent = cameraName(i);
     panels.forEach((panel, graph) => {
       panel.canvas.setAttribute('aria-label', translate(methods[graph]) + '. ' + translate('help'));
@@ -126,7 +127,7 @@
     });
     const scale = (stripCeiling * 100).toFixed(0) + '%';
     byId('trial-caption').textContent = local('Trial ', '试验 ') + tag(trial) + ' · σ = '
-      + level.toFixed(2) + '° · ' + local('Shared scale ', '统一刻度 ') + '0–' + scale + ' RMSE';
+      + level.toFixed(2) + '° · ' + local('RMSE scale ', 'RMSE 刻度 ') + '0–' + scale;
   }
 
   function renderPanel(panel, graph, trial, level) {
@@ -134,7 +135,7 @@
     const magnitudes = shifts.map(vector => Math.hypot(...vector));
     const index = selected === -1 ? magnitudes.indexOf(Math.max(...magnitudes)) : selected;
     const shift = percent(magnitudes[index]);
-    const degreeLabel = local('degree ', '度数 ') + degree[graph][index];
+    const degreeLabel = degree[graph][index] + local(' incident edges', ' 条关联边');
     panel.metric.textContent = percent(data.rms[graph][trial] * level);
     if (selected === -1 && level === 0) {
       const tie = local('All cameras', '所有相机') + ' · ' + shift;
@@ -182,13 +183,6 @@
       if (fill) { ctx.fillStyle = fill; ctx.fill(); }
       if (stroke) { ctx.lineWidth = lineWidth; ctx.strokeStyle = stroke; ctx.stroke(); }
     }
-    ctx.beginPath();
-    for (let x = w / 2 % 32; x < w; x += 32) segment([x, 0], [x, h]);
-    for (let y = h / 2 % 32; y < h; y += 32) segment([0, y], [w, y]);
-    ctx.strokeStyle = '#e4e2d9';
-    ctx.lineWidth = 0.6;
-    ctx.stroke();
-
     const mode = edgeMode.value;
     const visibleEdges = data.graphs[graph].filter(edge =>
       mode === 'all' || (mode === 'shared' && sharedEdges.has(edge)) || (mode === 'unique' && !sharedEdges.has(edge))
@@ -229,17 +223,33 @@
       mark(b, focused ? 3.6 : 2.3, '#315cff');
       if (focused) {
         mark(a, 9, null, '#315cff', 1.5);
-        ctx.font = 'bold 12px monospace';
-        const labelX = Math.max(1, Math.min(w - 27, a[0] + 11));
-        const labelY = Math.max(1, Math.min(h - 18, a[1] - 23));
+        ctx.font = 'bold 13px monospace';
+        const labelX = Math.max(2, Math.min(w - 19, a[0] + 13));
+        const labelY = Math.max(14, Math.min(h - 4, a[1] - 11));
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = '#f7f5ef';
+        ctx.strokeText(tag(i), labelX, labelY);
         ctx.fillStyle = '#20241f';
-        ctx.fillRect(labelX, labelY, 25, 17);
-        ctx.fillStyle = '#fff';
-        ctx.fillText(tag(i), labelX + 5, labelY + 13);
+        ctx.fillText(tag(i), labelX, labelY);
       }
     }
     for (let i = 0; i < cameraCount; i++) if (i !== selected) drawCamera(i);
     if (selected !== -1) drawCamera(selected);
+    const end = 13 + 0.5 * rmsRadius * span;
+    const baseline = h - 13;
+    ctx.beginPath();
+    segment([13, baseline], [end, baseline]);
+    for (const x of [13, end]) segment([x, baseline - 3], [x, baseline + 3]);
+    ctx.strokeStyle = '#545c52';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.font = '11px sans-serif';
+    const scaleLabel = local('½ RMS radius', '½ 均方根半径');
+    ctx.strokeStyle = '#f7f5ef';
+    ctx.lineWidth = 3;
+    ctx.strokeText(scaleLabel, end + 6, baseline + 3);
+    ctx.fillStyle = '#444b43';
+    ctx.fillText(scaleLabel, end + 6, baseline + 3);
   }
 
   function select(index) {

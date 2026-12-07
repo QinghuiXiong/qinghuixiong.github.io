@@ -82,16 +82,6 @@ button:disabled {
   white-space:nowrap
 }
 
-.mark {
-  position:relative;
-  display:inline-block;
-  width:25px;
-  height:30px;
-  background:var(--hot);
-  clip-path:polygon(0 0,100% 0,100% 40%,48% 50%,100% 52%,100% 100%,0 100%,0 64%,45% 54%,0 53%);
-  transform:skew(-7deg)
-}
-
 nav {
   display:flex;
   gap:clamp(16px,3vw,44px);
@@ -168,34 +158,10 @@ nav a:hover,.next:hover,.textlink:hover,.back:hover,.foot a:hover {
   background:var(--hot)
 }
 
-.display {
-  margin:0 0 22px;
-  font:600 clamp(74px,8.6vw,148px)/.83 Georgia,"Times New Roman",serif;
-  letter-spacing:-.078em
-}
-
-.display em {
-  display:inline-block;
-  color:var(--hot);
-  font-weight:400;
-  letter-spacing:-.08em
-}
-
-.cover-copy h2 {
-  font-size:clamp(21px,2.1vw,34px);
-  letter-spacing:.02em;
-  margin:0 0 14px
-}
-
-.intro,.reading p {
+.reading p {
   font-size:15px;
   color:var(--muted);
   line-height:1.9
-}
-
-.intro {
-  max-width:35ch;
-  margin:0
 }
 
 .actions,.buttonrow {
@@ -356,10 +322,6 @@ nav a:hover,.next:hover,.textlink:hover,.back:hover,.foot a:hover {
   line-height:1.12
 }
 
-.page-head h1 span {
-  color:var(--hot)
-}
-
 .next {
   padding-bottom:3px
 }
@@ -424,33 +386,12 @@ nav a:hover,.next:hover,.textlink:hover,.back:hover,.foot a:hover {
   font-size:10px
 }
 
-.dash {
-  display:inline-block;
-  width:17px;
-  height:3px;
-  background:var(--hot);
-  vertical-align:middle
-}
-
-.dash.blue {
-  background:#8ed3d6
-}
-
-.scale i {
-  display:inline-block;
-  width:45px;
-  height:5px;
-  background:linear-gradient(90deg,#738f9c,#efcb84,#ff7b55);
-  vertical-align:middle;
-  margin-right:3px
-}
-
 .panel {
   background:var(--panel);
   padding:clamp(15px,1.45vw,24px)
 }
 
-.panel-title h2,.panel h3,.reading h3 {
+.panel-title h2,.reading h3 {
   margin:0;
   font-size:20px
 }
@@ -734,10 +675,6 @@ input[type=range] {
     font-size:16px;
     gap:7px
   }
-  .mark {
-    width:17px;
-    height:22px
-  }
   nav {
     gap:12px;
     margin-left:auto
@@ -766,26 +703,6 @@ input[type=range] {
     font-size:9px;
     letter-spacing:.065em;
     margin-bottom:9px
-  }
-  .display {
-    font-size:clamp(52px,14.2vw,82px);
-    line-height:.93;
-    margin-bottom:8px
-  }
-  .display br {
-    display:none
-  }
-  .display em {
-    margin-left:.1em
-  }
-  .cover-copy h2 {
-    font-size:19px;
-    margin-bottom:6px
-  }
-  .intro {
-    font-size:13px;
-    line-height:1.6;
-    max-width:40ch
   }
   .actions {
     margin-top:13px;
@@ -913,17 +830,10 @@ input[type=range] {
   .observed figcaption {
     font-size:10px
   }
-  .replay-panel .buttonrow .button {
-    min-height:28px;
-    font-size:12px
-  }
   .reading {
     grid-template-columns:1fr;
     gap:10px;
     padding:15px
-  }
-  .reading h2 br {
-    display:none
   }
   .reading h2 {
     font-size:24px;
@@ -1089,30 +999,6 @@ nav a[aria-current] {
   box-shadow:0 0 0 5px #315cff21
 }
 
-.display {
-  font-family:var(--sans);
-  font-weight:850;
-  letter-spacing:-.09em;
-  line-height:.82
-}
-
-.display em {
-  font-family:inherit;
-  font-weight:850;
-  font-style:normal;
-  letter-spacing:inherit;
-  color:transparent;
-  -webkit-text-stroke:2px var(--ink)
-}
-
-.cover-copy h2 {
-  font-weight:800
-}
-
-.intro {
-  max-width:42ch
-}
-
 .button,.presets button,.method-tabs button,.scope,.panel,.reading,.cover-figure,.minimal,.observed img {
   border-radius:0
 }
@@ -1171,18 +1057,6 @@ nav a[aria-current] {
   color:#c5d1d7
 }
 
-.cover-figure .dot,.instrument-head .dot:not(.green),.dash {
-  background:#ff9364
-}
-
-.dash.compression {
-  background:#dac3ff
-}
-
-.instrument-foot .dash.blue {
-  background:#99efe6
-}
-
 .foot,.reading td,.reading th {
   color:var(--ink)
 }
@@ -1232,7 +1106,7 @@ nav a[aria-current] {
   color:#55574f
 }
 
-.reading p,.intro {
+.reading p {
   color:#55574f
 }
 
@@ -1258,9 +1132,6 @@ button:focus-visible,a:focus-visible,input:focus-visible {
   }
   .cover {
     gap:5%
-  }
-  .display {
-    font-size:clamp(62px,10vw,84px)
   }
   .workgrid {
     grid-template-columns:minmax(0,1fr) 260px
@@ -1311,13 +1182,6 @@ button:focus-visible,a:focus-visible,input:focus-visible {
     padding-right:6px;
     gap:14px
   }
-  .display {
-    font-size:clamp(43px,12vw,76px);
-    letter-spacing:-.08em
-  }
-  .display em {
-    -webkit-text-stroke:1.4px var(--ink)
-  }
   .cover-figure {
     box-shadow:6px 6px 0 var(--ink)
   }
@@ -1340,9 +1204,6 @@ button:focus-visible,a:focus-visible,input:focus-visible {
   }
   .buttonrow .button {
     white-space:normal
-  }
-  .cover-copy .intro {
-    max-width:48ch
   }
 }
 

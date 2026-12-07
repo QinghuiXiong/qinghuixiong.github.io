@@ -59,7 +59,7 @@
       const [path, section] = anchor.getAttribute("href").split("#");
       return [anchor, path, section];
     })
-    .filter(([, href]) => /^(?:(?:fracture|camera-graph)\/)?[a-z]+\.html$/.test(href));
+    .filter(([anchor, href]) => anchor.hasAttribute("data-site-link") || /^(?:(?:fracture|camera-graph)\/)?[a-z]+\.html$/.test(href));
   function preference() {
     try { return localStorage.getItem("qx-language"); } catch { return null; }
   }
@@ -95,6 +95,7 @@
       if (anchor !== back && !path.includes("/")) query.set("via", page);
       anchor.setAttribute("href", path + "?" + query + (section ? "#" + section : ""));
     }
+    window.dispatchEvent(new Event("site-language"));
   }
   const asked = params.get("lang");
   const initial = asked === "en" || asked === "zh" ? asked : preference() || ((navigator.language || "en").startsWith("zh") ? "zh" : "en");
@@ -110,5 +111,12 @@
   }));
   window.addEventListener("pageshow", event => {
     if (event.persisted) { closeMenu(); setLanguage(preference() || root.dataset.language); }
+  });
+  window.addEventListener("popstate", () => {
+    const language = new URL(location.href).searchParams.get("lang");
+    if ((language === "en" || language === "zh") && root.dataset.language !== language) {
+      setLanguage(language);
+      writePreference(language);
+    }
   });
 })();

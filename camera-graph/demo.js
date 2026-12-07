@@ -26,6 +26,7 @@
   const xMin = Math.min(...xs), xMax = Math.max(...xs);
   const yMin = Math.min(...ys), yMax = Math.max(...ys);
   const scale = Math.min(385 / (xMax - xMin), 185 / (yMax - yMin));
+  const rmsRadius = Math.sqrt(data.centers.reduce((sum, p) => sum + dot(p, p), 0) / data.centers.length);
   function project(point) {
     const [x, y] = plane(point);
     return [255 + scale * (x - (xMin + xMax) / 2), 128 - scale * (y - (yMin + yMax) / 2)];
@@ -60,22 +61,22 @@
     const sensitiveShift = (100 * Math.hypot(...displacement(sensitive, camera))).toFixed(2) + "%";
     const notes = {
       layout: [
-        t("One scene, two sets of bearings", "同一场景，两组方向观测"),
-        t("Camera 05 sits near one end of the layout. The diagram shows the more sensitive graph. Its long observation between cameras 05 and 14 ties this end to the far side. Switch on the first noise sample to watch camera 05 move.",
-          "相机 05 位于布局的一端。图中是对噪声更敏感的观测图，05–14 这条长边将它与另一端联系起来。加入第一组噪声，观察相机 05 如何移动。"),
-        t("Reference centers · more sensitive graph · blue line = bearing 05–14", "参考中心 · 噪声更敏感的图 · 蓝线为 05–14 的观测")
+        t("Bearing 05–14 in the Meadow layout", "Meadow 相机布局中的方向观测 05–14"),
+        t("Both graphs use the same 14 camera centers and 38 bearings each. In the more sensitive graph, bearing 05–14 connects cameras at opposite ends of the layout.",
+          "两张图采用相同的 14 个相机中心，各含 38 条方向观测。在较敏感的图中，方向观测 05–14 连接布局两端的相机。"),
+        t("Open circles mark reference centers. The blue segment marks bearing 05–14.", "空心圆标出参考中心，蓝色线段标出方向观测 05–14。")
       ],
       noise: [
-        t("Camera 05 moves " + sensitiveShift + " of the layout radius", "相机 05 移动了参考布局半径的 " + sensitiveShift),
-        t("In trial 01 at 1°, camera 05 moves " + stableShift + " in the better-conditioned graph and " + sensitiveShift + " in the more sensitive graph. The blue segment traces the displacement in this projection. The percentages use the full three-dimensional displacement.",
-          "在 1° 的第 01 次配对试验中，相机 05 在条件较好的图中移动了 " + stableShift + "，在更敏感的图中移动了 " + sensitiveShift + "。蓝色线段画出该位移在平面上的投影，百分数按三维位移计算。"),
-        t("Open circles = reference · blue points = first-order estimates at 1°", "空心圆为参考位置 · 蓝点为 1° 下的一阶估计位置")
+        t("Camera 05 under 1° bearing noise", "1° 方向噪声下的相机 05"),
+        t("In paired trial 01, the three-dimensional shift of camera 05 is " + stableShift + " of the reference layout’s RMS radius in the better-conditioned graph and " + sensitiveShift + " in the more sensitive graph.",
+          "在第 01 次配对试验中，相机 05 的三维位移在条件较好的图中为参考布局均方根半径的 " + stableShift + "，在较敏感的图中为 " + sensitiveShift + "。"),
+        t("The segment from 05 to 05′ shows the projected first-order displacement in the more sensitive graph.", "从 05 到 05′ 的线段是较敏感图中一阶位移的平面投影。")
       ],
       drop: [
-        t("Removing 05–14 raises predicted graph RMS from 11.78% to 90.28%", "移除 05–14 后，全图预测 RMS 从 11.78% 升至 90.28%"),
-        t("This is a separate test over possible noise directions. Both systems retain rank 38, yet loss of this one bearing leaves positions much more sensitive. At this amplitude the linear model indicates fragility. Open the ablation to see the spectrum and compare other edges.",
-          "这一步改为考察不同可能噪声方向下的总体表现。两种系统的秩都为 38，但少了这条观测，定位对噪声会敏感得多。如此大的预测值提示局部线性模型下的脆弱性。打开单边消融，可以查看奇异值谱并比较其他边。"),
-        t("Dashed line = removed bearing · reference centers held fixed", "虚线为移除的方向观测 · 相机参考中心固定")
+        t("Position uncertainty after removing 05–14", "移除 05–14 后的位置不确定性"),
+        t("At 1° noise, removing bearing 05–14 raises the graph’s predicted RMS position error from 11.78% to 90.28% of the reference RMS radius. Both systems have rank 38. The larger value measures sensitivity in the local linear approximation.",
+          "在 1° 方向噪声下，移除观测 05–14 后，全图预测的均方根定位误差从参考均方根半径的 11.78% 升至 90.28%。删边前后的秩均为 38。较大的预测值反映局部线性近似下的敏感程度。"),
+        t("The dashed segment marks the omitted bearing. Camera centers retain their reference positions.", "虚线标出移除的方向观测，各相机中心仍画在参考位置。")
       ]
     };
     for (const link of steps) {
@@ -91,7 +92,7 @@
     const positions = data.centers.map(project);
     const fit = shifted.map(project);
     for (const edge of data.graphs[sensitive]) {
-      if (edge === selectedEdge) continue;
+      if (edge === selectedEdge && step !== "noise") continue;
       const [a,b] = data.edges[edge];
       line(positions[a], positions[b], {stroke: "#c2c4ba", "stroke-width": 1.05});
     }
@@ -110,6 +111,11 @@
     label(positions[camera], "05", 17, -19, "#191d1b");
     if (step === "noise") label(fit[camera], "05′", 27, 17, "#254bc9");
     else label(positions[other], "14", -18, 18, "#191d1b");
+    const end = 22 + 0.5 * rmsRadius * scale;
+    line([22, 240], [end, 240], {stroke: "#545c52", "stroke-width": 1.4});
+    for (const x of [22, end]) line([x, 237], [x, 243], {stroke: "#545c52"});
+    add("text", {x: end + 7, y: 243, fill: "#4e564d", "font-size": 12},
+      t("½ RMS radius", "½ 均方根半径"));
   }
   window.addEventListener("camera-layout", render);
   window.addEventListener("camera-language", render);

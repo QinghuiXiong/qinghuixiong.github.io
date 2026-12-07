@@ -58,6 +58,9 @@
     padding: 18px;
   }
   [data-page="research"] .work-label { grid-column: 1; align-self: end; }
+  [data-page="research"] .work-card--camera {
+    grid-template-columns: minmax(0, 1fr) clamp(88px, 28vw, 112px);
+  }
   [data-page="research"] .work-card h3 { grid-column: 1; margin: 7px 0 10px; }
   [data-page="research"] .project-sign {
     grid-column: 2;

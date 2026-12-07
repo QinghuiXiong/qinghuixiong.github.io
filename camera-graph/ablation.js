@@ -148,8 +148,8 @@
     const positiveBottom = spectral ? bottom - 22 : bottom;
     const count = baseline.length;
     const title = spectral ? local('Singular-value spectrum', '奇异值谱') : local('Expected RMS displacement by camera', '各相机预期均方根位移');
-    const baseName = local('All edges', '全部边');
-    const comparisonName = item.removedEdge === null ? local('Current', '当前') : local('Without ', '移除 ') + edgeName(item.removedEdge);
+    const baseName = local('Intact graph', '完整图');
+    const comparisonName = item.removedEdge === null ? local('Intact (selected)', '完整图（所选）') : local('Without ', '移除 ') + edgeName(item.removedEdge);
     const desc = [summary(baseName, baseline), comparison ? summary(comparisonName, comparison) : local('Current result unidentifiable.', '当前布局不可辨识。')].join('. ');
     svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
     svg.setAttribute('width', '100%');
@@ -158,7 +158,7 @@
     svg.replaceChildren(svgElement('title', { id: svg.id + '-title' }, title), svgElement('desc', { id: svg.id + '-desc' }, desc));
     const x = i => left + i / (count - 1) * (right - left);
     function yTick(value, screenY) {
-      line(svg, left, screenY, right, screenY, '#d6d8cf');
+      line(svg, left, screenY, right, screenY, '#d8d8ce', { 'stroke-width': 0.7 });
       words(svg, left - 7, screenY + 4, value, 'end');
     }
     const ticks = spectral ? [1, 8, 16, 24, 32, count] : (width < 350 ? [1, 4, 7, 10, count] : [1, 3, 5, 7, 9, 11, count]);
@@ -166,7 +166,7 @@
       line(svg, x(tick - 1), bottom, x(tick - 1), bottom + 4, '#8d948a');
       words(svg, x(tick - 1), bottom + 17, String(tick), 'middle');
     }
-    words(svg, (left + right) / 2, height - 5, spectral ? local('Mode (descending)', '模态（降序）') : local('Camera ID', '相机编号'), 'middle');
+    words(svg, (left + right) / 2, height - 5, spectral ? local('Mode index (descending)', '模态序号（降序）') : local('Camera ID', '相机编号'), 'middle');
     let y;
     if (spectral) {
       // The logarithmic range is shared across all deletion cases in this graph.
@@ -191,16 +191,17 @@
       const max = Math.max(step, Math.ceil(largest / step) * step);
       y = v => bottom - v / max * (bottom - top);
       for (let i = 0; i <= Math.round(max / step); i++) yTick(Number((i * step).toPrecision(4)) + '%', y(i * step));
-      words(svg, left, top - 11, local('RMS shift (% of layout radius)', '均方根位移（布局半径的百分比）'));
+      words(svg, left, top - 11, local('RMS shift (% of RMS radius)', '均方根位移（占均方根半径的百分比）'));
     }
     function series(values, name, color, reference) {
       // Zero markers are categorical. Connecting to them would imply a finite log value.
       const points = values.flatMap((value, i) => !spectral || value > 0 ? [x(i) + ',' + y(value)] : []);
-      const appearance = { fill: 'none', stroke: color, 'stroke-width': reference ? 2.2 : 1.7 };
+      const appearance = { fill: 'none', stroke: color, 'stroke-width': reference ? 1.6 : 1.5 };
       if (reference) appearance['stroke-dasharray'] = '5 3';
       svg.append(svgElement('polyline', { points: points.join(' '), ...appearance }));
+      const outerRadius = Math.min(3.6, Math.max(1.6, (right - left) / (count - 1) * 0.35));
       values.forEach((value, i) => {
-        const glyph = svgElement('circle', { cx: x(i), cy: y(value), r: reference ? 3.7 : 2.1, stroke: color, 'stroke-width': 1.3, fill: reference ? '#f7f5ef' : color });
+        const glyph = svgElement('circle', { cx: x(i), cy: y(value), r: reference ? outerRadius : outerRadius * 0.61, stroke: color, 'stroke-width': 1.15, fill: reference ? '#f7f5ef' : color });
         glyph.append(svgElement('title', {}, name + ' · ' + (i + 1) + ' · ' + (spectral ? Number(value.toPrecision(5)) : percent(value))));
         svg.append(glyph);
       });
@@ -229,11 +230,12 @@
     byId('rank').textContent = item.rank + ' / ' + fullRank;
     const note = byId('camera-note');
     if (item.rank < fullRank) {
-      note.textContent = local('Removing this edge leaves an unconstrained motion. Only the all-edge RMS curve is defined.', '移除这条边会留下无法由观测约束的运动，只有保留全部边的曲线具有确定的均方根值。');
+      note.textContent = local('One motion remains unconstrained after deletion. The RMS curve shown is for the intact graph.', '删边后仍有一个运动方向不受约束。图中曲线为完整图的均方根位移。');
     } else {
       const largest = Math.max(...item.cameraRmsPercent);
       const id = cameraTag(item.cameraRmsPercent.indexOf(largest));
-      note.textContent = local('Largest predicted camera RMS shift', '相机预期均方根位移最大值') + ' · ' + local('Camera ', '相机 ') + id + ' · ' + percent(largest);
+      note.textContent = local('Camera ' + id + ' has the largest predicted RMS shift (' + percent(largest) + ' of the reference RMS radius).',
+        '相机 ' + id + ' 的预测均方根位移最大，为参考均方根半径的 ' + percent(largest) + '。');
     }
     scheduleDraw();
   }

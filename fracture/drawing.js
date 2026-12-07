@@ -14,10 +14,6 @@ globalThis.fractureDrawing = (() => {
   function line(ctx,a,b,color,width=1) {
     ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
   }
-  function grid(ctx,w,h) {
-    ctx.fillStyle="#b8cdd522";
-    for(let x=12;x<w;x+=18)for(let y=9;y<h;y+=18)ctx.fillRect(x,y,1,1);
-  }
   function front(w,h) {
     const s=Math.min((w-66)/216,(h-32)/185);
     return {s,p:(x,y)=>[w/2+x*s,h/2-y*s]};
@@ -31,5 +27,5 @@ globalThis.fractureDrawing = (() => {
     const head=Math.min(6,len*.36),ux=dx/len,uy=dy/len;
     path(ctx,[b,[b[0]-head*ux+head*.48*uy,b[1]-head*uy-head*.48*ux],[b[0]-head*ux-head*.48*uy,b[1]-head*uy+head*.48*ux]],color);
   }
-  return {outline,viewport,path,line,grid,front,text,arrow};
+  return {outline,viewport,path,line,front,text,arrow};
 })();
