@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f1eee6">
-  <meta name="description" content="Explore how the choice of camera pairs affects position estimates in ETH3D Meadow.">
+  <meta name="description" content="Camera Graph Lab is a joint project by Qinghui Xiong and Zhan Fang (UCD). We study how the choice of camera pairs affects position estimates for 14 cameras at ETH3D Meadow, with 38 bearings per graph.">
   <link rel="canonical" href="https://qinghuixiong.github.io/camera-graph/index.html">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="lab.css">
-  <title>Camera Graph Lab — Qinghui Xiong</title>
+  <title data-zh="相机图实验室 — 熊清辉与 Zhan Fang">Camera Graph Lab — Qinghui Xiong and Zhan Fang</title>
   <link rel="stylesheet" href="../project-nav.css">
   <script defer src="../project-nav.js"></script>
   <script defer src="page.js"></script>
@@ -26,7 +26,7 @@
         <div class="section-heading camera-heading">
           <div class="camera-discipline"><img src="../assets/math/camera-graph.svg" width="220" height="106" alt=""><span class="section-index" data-zh="多视图几何">Multiview geometry</span></div>
           <h1 id="project-title" data-zh="相机图实验室">Camera Graph Lab</h1>
-          <p data-zh="我用 Meadow 场景中的 14 台相机做定位试验。我固定方向观测的数量，只改变相机的配对方式，比较两张图的位置误差。">I use 14 cameras from Meadow to study how the choice of camera pairs affects position estimates when the number of observations stays fixed.</p>
+          <p data-zh="相机图实验室由熊清辉与 Zhan Fang（UCD）合作开展。我们选取 ETH3D Meadow 场景中的 14 台相机，让两张图各保留 38 条方向观测，研究配对方式如何影响定位误差。">Camera Graph Lab is a joint project by Qinghui Xiong and Zhan Fang (UCD). We study how the choice of camera pairs affects position estimates for 14 cameras at ETH3D Meadow, with 38 bearings per graph.</p>
         </div>
         <section id="panel-demo" class="demo" aria-label="Meadow case study" data-zh-label="Meadow 案例">
           <div class="study-layout">
@@ -111,6 +111,8 @@
           <h3 data-zh="噪声如何变成位置误差">How noise becomes position error</h3>
           <p data-zh="整体平移或统一缩放相机布局都不改变相机间的方向。固定这两个自由度后，两张图的线性系统均满秩。较小的最小奇异值意味着，沿特定方向的微小观测扰动可能引起更大的定位偏差。实际误差也取决于该次试验的噪声方向。">Translating or uniformly rescaling the layout preserves its bearings. After fixing translation and scale, both linear systems have full rank. A smaller minimum singular value permits larger position errors for perturbations in particular directions. The error in any one trial also depends on the direction of its noise.</p>
           <p data-zh="交互视图回放预计算的一阶位移。对同一试验，把噪声幅度加倍，模型给出的位移也加倍。可以前后切换试验查看这种敏感性。旋转、缩放和筛选观测边均只影响显示。求解器对比页单独给出四种算法在 1° 下的离线评测。">The experiment replays precomputed first-order displacements. Within a trial, doubling the noise doubles the displacement in this linear approximation. Switching trials changes the perturbation direction. Rotation, zoom and edge filters affect only the view. The solver benchmark reports separate offline evaluations at 1°.</p>
+          <h3 data-zh="致谢">Acknowledgments</h3>
+          <p data-zh="感谢 Yunpeng Shi 教授在项目初期与我们讨论研究方向。">We thank Professor Yunpeng Shi for discussing the research direction with us at the start of the project.</p>
           <h3 data-zh="数据与参考文献">Data and references</h3><ul class="sources">
             <li><a href="https://www.eth3d.net/datasets">Schöps et al. · ETH3D Multiview Stereo</a></li>
             <li><a href="https://github.com/sli743/Cycle-Sync/tree/d08f2b2d9e278142f8fde1819b5ae5b2718b2246/Cycle-Sync-Python/data/real_precomputed">Cycle-Sync · Preprocessed camera data</a></li>
@@ -121,8 +123,8 @@
       </div>
     </main>
     <footer class="site-footer">
-        <p>© 2026 QINGHUI XIONG · 熊清辉</p>
-        <p>Camera Graph Lab</p>
+        <p data-zh="熊清辉与 Zhan Fang（UCD）">Qinghui Xiong and Zhan Fang (UCD)</p>
+        <p data-zh="相机图实验室">Camera Graph Lab</p>
         <a href="#method" data-zh="方法与数据 →">Method &amp; data →</a>
       </footer>
   </div>

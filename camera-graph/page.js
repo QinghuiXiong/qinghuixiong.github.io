@@ -40,7 +40,6 @@
     for (const entry of ariaLabels) entry.element.setAttribute("aria-label", chinese ? entry.chinese : entry.english);
     photo.alt = chinese ? photo.dataset.zhAlt : englishAlt;
     document.getElementById("site-root").dataset.language = chinese ? "zh" : "en";
-    document.title = document.getElementById("project-title").textContent + (chinese ? " — 熊清辉" : " — Qinghui Xiong");
     document.querySelector('meta[name="description"]').content = document.querySelector(".camera-heading > p").textContent;
     window.dispatchEvent(new Event("camera-language"));
   }
