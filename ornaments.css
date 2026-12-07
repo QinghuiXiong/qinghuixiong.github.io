@@ -1,0 +1,95 @@
+.portrait-signature,
+.profile-glyph,
+.rail-glyph,
+.about-glyph,
+.now-glyph {
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.hero .hero-portrait {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.hero .hero-portrait::after { content: none; }
+.hero-portrait .profile-photo {
+  height: calc(100% - 37px);
+  filter: none;
+}
+.portrait-signature {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 104px;
+  height: 26px;
+}
+
+.site-root .archive-grid {
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: clamp(22px, 4vw, 74px);
+}
+.site-root .archive-grid .archive-card {
+  min-height: 0;
+  padding: 0 0 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  transform: none;
+  transition: none;
+}
+.profile-glyph {
+  width: min(75%,200px);
+  height: 106px;
+  margin: 13px 0 18px;
+  object-position: left center;
+}
+.site-root .archive-grid .card-copy { margin: 0; }
+.archive-grid .card-copy p { max-width: 34ch; opacity: 1; color: var(--muted); }
+
+.page-rail:has(.rail-glyph) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.rail-glyph { width: 105px; height: 43px; }
+.about-glyph { width: min(100%,122px); height: auto; }
+
+.site-root .now-card {
+  position: relative;
+  min-height: 270px;
+  padding: clamp(16px,3vw,45px) 0;
+  grid-template-columns: 1fr minmax(0,3.3fr) 1fr;
+  background: transparent;
+  color: var(--ink);
+}
+.now-card .now-meta p,
+.now-card .now-main > p:last-child { color: var(--muted); }
+.now-card .pulse { background: var(--blue); box-shadow: none; animation: none; }
+.now-glyph { align-self: end; width: min(100%,134px); justify-self: end; }
+
+@media (max-width:900px) {
+  .site-root .archive-grid { grid-template-columns: 1fr; gap: 25px; }
+  .site-root .archive-grid .archive-card {
+    display: grid;
+    grid-template-columns: minmax(72px, 19%) minmax(0,1fr);
+    align-items: start;
+    gap: 5px clamp(15px,4vw,30px);
+  }
+  .archive-card .card-topline,
+  .archive-card .card-copy { grid-column: 2; }
+  .profile-glyph { grid-area: 1 / 1 / span 2; height: auto; width: 100%; margin: 6px 0 0; }
+  .archive-grid .card-copy p { min-height: 0; max-width: 55ch; }
+  .about .about-label { flex-direction: row; align-items: center; justify-content: space-between; }
+  .about-glyph { width: 76px; height: 51px; }
+  .site-root .now-card { grid-template-columns: 1fr; }
+  .now-glyph { position: absolute; width: 70px; height: 48px; right: 0; top: 0; }
+  .now-meta { margin-right: min(25%,100px); }
+}
+@media (max-width:560px) {
+  .rail-glyph { width: 76px; height: 34px; }
+  .portrait-signature { width: 78px; height: 19px; }
+  .hero-portrait .profile-photo { height: calc(100% - 26px); }
+  .site-root .archive-grid { gap: 23px; }
+}

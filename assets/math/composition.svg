@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 106" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<style>@media(max-width:130px){path{vector-effect:non-scaling-stroke;stroke-width:1}path[stroke="#315cff"]{stroke-width:1.45}circle{vector-effect:non-scaling-stroke;stroke-width:.85}}</style>
+<path d="M48 64L108 89 165 54 105 31Z" stroke="#92938b" stroke-width="1.45" />
+<path d="M48 51L108 76 165 41 105 18Z" stroke="#171a19" stroke-width="1.65" />
+<path d="M77 63L134 28M78 33L138 58" stroke="#171a19" stroke-width="1.1" />
+<path d="M108 46L135 29 161 40 134 57Z" fill="#315cff"/>
+<path d="M151 71l20-12" stroke="#315cff" stroke-width="1.7" />
+</svg>

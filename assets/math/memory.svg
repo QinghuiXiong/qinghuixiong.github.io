@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 106" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<style>@media(max-width:130px){path{vector-effect:non-scaling-stroke;stroke-width:1}path[stroke="#315cff"]{stroke-width:1.45}circle{vector-effect:non-scaling-stroke;stroke-width:.85}}</style>
+<path d="M110 17 L79 47" stroke="#92938b" stroke-width="1.25" />
+<path d="M110 17 L147 38" stroke="#92938b" stroke-width="1.25" />
+<path d="M79 47 L30 66" stroke="#92938b" stroke-width="1.25" />
+<path d="M79 47 L88 72" stroke="#92938b" stroke-width="1.25" />
+<path d="M79 47 L45 88" stroke="#92938b" stroke-width="1.25" />
+<path d="M147 38 L127 91" stroke="#92938b" stroke-width="1.25" />
+<path d="M147 38 L164 67" stroke="#92938b" stroke-width="1.25" />
+<path d="M147 38 L192 77" stroke="#92938b" stroke-width="1.25" />
+<path d="M110 17L147 38 164 67" stroke="#315cff" stroke-width="2.35" />
+<circle cx="30" cy="66" r="1.9" fill="#171a19" stroke="#171a19" stroke-width="1.25"/>
+<circle cx="45" cy="88" r="1.9" fill="#171a19" stroke="#171a19" stroke-width="1.25"/>
+<circle cx="88" cy="72" r="1.9" fill="#171a19" stroke="#171a19" stroke-width="1.25"/>
+<circle cx="127" cy="91" r="1.9" fill="#171a19" stroke="#171a19" stroke-width="1.25"/>
+<circle cx="164" cy="67" r="2.8" fill="#315cff" stroke="#315cff" stroke-width="1.25"/>
+<circle cx="192" cy="77" r="1.9" fill="#171a19" stroke="#171a19" stroke-width="1.25"/>
+<circle cx="79" cy="47" r="1.9" fill="#171a19" stroke="#171a19" stroke-width="1.25"/>
+<circle cx="147" cy="38" r="2.8" fill="#315cff" stroke="#315cff" stroke-width="1.25"/>
+<circle cx="110" cy="17" r="2.8" fill="#315cff" stroke="#315cff" stroke-width="1.25"/>
+</svg>

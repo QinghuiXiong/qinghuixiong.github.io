@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 106" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<style>@media(max-width:130px){path{vector-effect:non-scaling-stroke;stroke-width:1}path[stroke="#315cff"]{stroke-width:1.45}circle{vector-effect:non-scaling-stroke;stroke-width:.85}}</style>
+<path d="M37 70C48 30 82 11 113 22C150 34 159 79 129 87C102 95 76 74 83 50C91 24 127 25 151 46C163 57 172 72 184 76" stroke="#171a19" stroke-width="1.8" />
+<path d="M48 77C65 49 85 37 104 36C124 35 140 47 140 61C140 74 125 80 113 75C99 70 99 57 108 52C116 48 126 52 131 58" stroke="#315cff" stroke-width="1.8" />
+<circle cx="131" cy="58" r="2.2" fill="#315cff" stroke="#315cff" stroke-width="1.25"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 106" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<style>@media(max-width:130px){path{vector-effect:non-scaling-stroke;stroke-width:1}path[stroke="#315cff"]{stroke-width:1.45}circle{vector-effect:non-scaling-stroke;stroke-width:.85}}</style>
+<path d="M107 13V93" stroke="#92938b" stroke-width="1.05" stroke-dasharray="2 5"/>
+<path d="M57 28H147" stroke="#171a19" stroke-width="1.65" />
+<circle cx="57" cy="28" r="3.1" fill="none" stroke="#171a19" stroke-width="1.25"/>
+<circle cx="147" cy="28" r="2.85" fill="#315cff" stroke="#315cff" stroke-width="1.25"/>
+<path d="M80 53H166" stroke="#171a19" stroke-width="1.65" />
+<circle cx="80" cy="53" r="3.1" fill="none" stroke="#171a19" stroke-width="1.25"/>
+<circle cx="166" cy="53" r="2.85" fill="#315cff" stroke="#315cff" stroke-width="1.25"/>
+<path d="M46 78H123" stroke="#171a19" stroke-width="1.65" />
+<circle cx="46" cy="78" r="3.1" fill="none" stroke="#171a19" stroke-width="1.25"/>
+<circle cx="123" cy="78" r="2.85" fill="#315cff" stroke="#315cff" stroke-width="1.25"/>
+</svg>
