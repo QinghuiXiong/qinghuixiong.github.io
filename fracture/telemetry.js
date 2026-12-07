@@ -84,7 +84,7 @@ globalThis.fractureTelemetry = (() => {
           if (canvas.hasPointerCapture(event.pointerId)) seek(event);
         });
       }
-      return {canvas, reading, series:s, color:palette[k]};
+      return {canvas, name, reading, series:s, color:palette[k]};
     });
 
     function draw() {
@@ -143,7 +143,13 @@ globalThis.fractureTelemetry = (() => {
       setTimeout(()=>URL.revokeObjectURL(url),3000);
     });
     new ResizeObserver(draw).observe(figures);
-    return (data,i) => { rows=data;selected=i;draw(); };
+    const render=(data,i) => { rows=data;selected=i;draw(); };
+    render.setSeriesLabel=(index,title,key)=>{
+      const chart=charts[index];
+      chart.series.title=title;chart.series.key=key;
+      chart.name.textContent=title;chart.canvas.setAttribute("aria-label",title);
+    };
+    return render;
   }
   function live(anchor){
     let step=0, rows=[];
@@ -184,6 +190,9 @@ globalThis.fractureTelemetry = (() => {
     ],options);
     let rows;
     function setFrames(records, tag) {
+      const cohesive=tag==="cohesive-2p5mm";
+      render.setSeriesLabel(2,cohesive?label("累计完全分离键数","Cumulative fully separated bonds"):label("累计断键数","Cumulative broken bonds"),
+        cohesive?"fully_separated_bonds":"broken_bonds");
       rows=records.map(f=>[f.seconds,uzAt(f.boundary.top,60)-uzAt(f.boundary.bottom,60),f.topReactionN[1]/1000,f.count]);
       options.filename="fracture-"+tag+"-history.csv";
     }

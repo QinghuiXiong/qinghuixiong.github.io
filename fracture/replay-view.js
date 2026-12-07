@@ -3,10 +3,11 @@
   const en = atlasLang === "en";
   const tr = (zh,english) => en ? english : zh;
   const byId = id => document.getElementById(id);
+  if(en)for(const node of document.querySelectorAll("[data-replay-en]"))node.textContent=node.dataset.replayEn;
   const canvas = byId("replayCanvas"), slider = byId("timeline"), fieldMode = byId("field");
   const coarseFrames = fractureReplay.frames, coarseFields = globalThis.fractureFields;
   let frames=coarseFrames, fields=coarseFields;
-  const first = coarseFrames.findIndex(frame => frame.newBonds.length > 0);
+  let first = coarseFrames.findIndex(frame => frame.newBonds.length > 0);
   const panels = {all:[-100,100,-75,75],right:[26,85,-24,24],left:[-85,-26,-24,24]};
   const ramp = [[40,38,91],[45,81,137],[34,128,141],[89,167,111],[183,206,91],[247,228,132]];
   const colors = Array.from({length:256},(_,i)=>{
@@ -16,12 +17,12 @@
   let index=first, timer=0, hover=null, projection=null, cachedField=null, currentPoints=[];
   const ranges={...coarseFields.ranges};
   const updateCharts=fractureTelemetry.replay(document.querySelector(".workgrid"),frames,i=>{stop();update(i);});
-  function loadFineData(){
-    if(globalThis.fractureFineFields)return Promise.resolve(globalThis.fractureFineFields);
+  function loadFields(file,globalName){
+    if(globalThis[globalName])return Promise.resolve(globalThis[globalName]);
     return new Promise((resolve,reject)=>{
       const script=document.createElement("script");
-      script.src="assets/fields-fine.js";
-      script.onload=()=>globalThis.fractureFineFields?resolve(globalThis.fractureFineFields):reject(new Error("Missing fine mesh"));
+      script.src="assets/"+file;
+      script.onload=()=>globalThis[globalName]?resolve(globalThis[globalName]):reject(new Error("Missing replay fields"));
       script.onerror=()=>{script.remove();reject(new Error("Field download failed"));};
       document.head.append(script);
     });
@@ -29,32 +30,61 @@
   const meshPicker=byId("meshDataset");
   const coarseNote=tr("4,736 个节点 · 87 帧 · 含断键扩展","4,736 nodes · 87 records · progressive bond failure");
   byId("meshStatus").textContent=coarseNote;
-  meshPicker.addEventListener("change",async()=>{
+  let currentDataset="coarse";
+  const initialUrl=new URL(location.href);
+  async function chooseDataset(requested,initial=false){
     stop();
-    const fine=meshPicker.value==="fine";
+    const fine=requested==="fine",cohesive=requested==="cohesive";
     meshPicker.disabled=true;
     try{
-      if(fine)byId("meshStatus").textContent=tr("正在读取细网格场…","Loading fine-grid fields…");
-      const nextFields=fine?await loadFineData():coarseFields;
-      const nextFrames=fine?coarseFrames.filter(f=>nextFields.frames[f.n]).map(f=>({
-        ...f, count:0,newBonds:[],topReactionN:nextFields.frames[f.n].topReactionN
-      })):coarseFrames;
-      fields=nextFields;frames=nextFrames;cachedField=null;
-      if(globalThis.fractureFineFields){
-        for(const key of ["uY","uZ"]){
-          const fineRange=fractureFineFields.ranges[key],coarseRange=coarseFields.ranges[key];
-          ranges[key]=[Math.min(fineRange[0],coarseRange[0]),Math.max(fineRange[1],coarseRange[1])];
-        }
+      let nextFields=coarseFields,nextFrames=coarseFrames,note=coarseNote;
+      if(fine){
+        byId("meshStatus").textContent=tr("正在读取细网格场…","Loading fine-grid fields…");
+        nextFields=await loadFields("fields-fine.js","fractureFineFields");
+        nextFrames=coarseFrames.filter(f=>nextFields.frames[f.n]).map(f=>({
+          ...f,count:0,newBonds:[],topReactionN:nextFields.frames[f.n].topReactionN
+        }));
+        note=tr("18,944 个节点 · 首轮 15 帧 · 此段未断键","18,944 nodes · first 15 records · no bond failures in this cycle");
+      }else if(cohesive){
+        byId("meshStatus").textContent=tr("正在读取双线性内聚场…","Loading bilinear cohesive fields…");
+        nextFields=await loadFields("fields-cohesive.js","fractureCohesiveFields");
+        nextFrames=nextFields.records;
+        note=tr("4,736 个节点 · 88 帧 · Face 1 实测边界加载。橙点表示完全分离的键。","4,736 nodes · 88 records · measured Face 1 boundary loading. Orange points mark fully separated bonds.");
       }
-      byId("meshStatus").textContent=fine?tr("18,944 个节点 · 首轮 15 帧 · 此段未断键","18,944 nodes · first 15 records · no bond failures in this cycle"):coarseNote;
-      byId("first").disabled=fine;
+      if(!nextFrames?.length || !nextFields.frames[nextFrames.at(-1).n])throw new Error("Incomplete replay");
+      fields=nextFields;frames=nextFrames;cachedField=null;hover=null;currentDataset=requested;
+      const loaded=[coarseFields,globalThis.fractureFineFields,globalThis.fractureCohesiveFields].filter(Boolean);
+      for(const key of ["uY","uZ"]){
+        ranges[key]=[Math.min(...loaded.map(d=>d.ranges[key][0])),Math.max(...loaded.map(d=>d.ranges[key][1]))];
+      }
+      byId("meshStatus").textContent=note;
+      first=frames.findIndex(f=>f.newBonds.length>0);
+      byId("first").disabled=first<0;
+      byId("first").textContent=cohesive?tr("定位首次完全分离","First full separation"):atlasT("定位首次断键");
+      byId("countLabel").textContent=cohesive?tr("累计完全分离","Fully separated bonds"):atlasT("累计断键");
+      byId("tensionLabel").textContent=cohesive?tr("拉伸完全分离","Fully separated in tension"):atlasT("受拉失效");
+      byId("compressionKey").hidden=cohesive;
+      byId("softeningStatus").hidden=!cohesive;
+      const damageMode=fieldMode.querySelector('[value="damage"]');
+      if(!cohesive && fieldMode.value==="damage")fieldMode.value="z";
+      damageMode.hidden=!cohesive;damageMode.disabled=!cohesive;
+      fieldMode.querySelector('[value="bonds"]').textContent=cohesive?tr("仅显示完全分离点","Fully separated bonds only"):atlasT("仅显示断键点");
+      canvas.setAttribute("aria-label",cohesive?tr("位移与完全分离点","Displacement and fully separated bonds"):atlasT("位移与断键分布"));
       slider.max=frames.length;
-      updateCharts.setFrames(frames,fine?"1p25mm":"2p5mm");
-      update(Math.min(index,frames.length-1));
+      updateCharts.setFrames(frames,cohesive?"cohesive-2p5mm":fine?"1p25mm":"2p5mm");
+      update(initial && first>=0?first:Math.min(index,frames.length-1));
     }catch(error){
-      meshPicker.value=fields===coarseFields?"coarse":"fine";
-      byId("meshStatus").textContent=tr("细网格场读取失败，请重选以重试。","Fine-grid data could not be loaded. Select the mesh again to retry.");
+      meshPicker.value=currentDataset;
+      byId("meshStatus").textContent=tr("所选数据读取失败。当前回放仍可使用，重新选择即可重试。","The selected dataset could not be loaded. The current replay is available. Select the dataset again to retry.");
     }finally{meshPicker.disabled=false;}
+  }
+  meshPicker.addEventListener("change",async()=>{
+    await chooseDataset(meshPicker.value);
+    if(location.protocol!=="file:"){
+      const url=new URL(location.href);
+      if(currentDataset==="coarse")url.searchParams.delete("dataset");else url.searchParams.set("dataset",currentDataset);
+      history.replaceState(null,"",url);
+    }
   });
   function readField(n,component){
     if(cachedField?.n===n && cachedField.component===component) return cachedField;
@@ -62,20 +92,21 @@
     if(!field){cachedField=null;return null;}
     const raw=Uint8Array.from(atob(field.uv),c=>c.charCodeAt(0));
     const data=new DataView(raw.buffer);
+    const damage=component===2?new DataView(Uint8Array.from(atob(field.damage),c=>c.charCodeAt(0)).buffer):null;
     const image=document.createElement("canvas");image.width=fields.nx;image.height=fields.ny;
     const ctx=image.getContext("2d"), pixels=ctx.createImageData(fields.nx,fields.ny);
-    const range=ranges[component===0?"uY":"uZ"];
+    const range=damage?[0,100]:ranges[component===0?"uY":"uZ"];
     for(let j=0;j<fields.ny;j++)for(let i=0;i<fields.nx;i++){
       const pos=j*fields.nx+i;
-      const encoded=data.getInt16(4*pos+component*2,true);
-      if(encoded===fields.missing)continue;
-      const value=encoded*fields.quantum;
+      const encoded=damage?damage.getUint16(pos*2,true):data.getInt16(4*pos+component*2,true);
+      if(encoded===(damage?65535:fields.missing))continue;
+      const value=encoded*(damage?100*fields.damageQuantum:fields.quantum);
       const bin=Math.max(0,Math.min(255,Math.round((value-range[0])*255/(range[1]-range[0]))));
       const out=4*((fields.ny-1-j)*fields.nx+i);
       pixels.data.set([...colors[bin],255],out);
     }
     ctx.putImageData(pixels,0,0);
-    cachedField={n,component,data,image,range};
+    cachedField={n,component,data,damage,image,range};
     return cachedField;
   }
   function aggregate(n){
@@ -91,7 +122,7 @@
   function draw(){
     const {ctx,w,h}=viewport(canvas);
     if(w<1 || h<1)return;
-    const mode=fieldMode.value, component=mode==="y"?0:1;
+    const mode=fieldMode.value, component=mode==="damage"?2:mode==="y"?0:1;
     const field=readField(frames[index].n,component);
     const [xmin,xmax,zmin,zmax]=panels[byId("zoom").value];
     const left=w<400?36:48, right=16, top=16, bottom=mode==="bonds"?29:55;
@@ -138,15 +169,17 @@
       ramp.forEach((rgb,i)=>gradient.addColorStop(i/(ramp.length-1),"rgb("+rgb.join(",")+")"));
       ctx.fillStyle=gradient;ctx.fillRect(barX,barY,barW,6);
       text(ctx,field.range[0].toFixed(1),barX-5,barY+6,"#d6dee0","right",9);
-      text(ctx,field.range[1].toFixed(1)+" µm",barX+barW+5,barY+6,"#d6dee0","left",9);
+      text(ctx,field.range[1].toFixed(1)+(field.damage?" %":" µm"),barX+barW+5,barY+6,"#d6dee0","left",9);
     }
     let readout=tr("移动指针读取节点位移，方向键逐节点移动。","Point to inspect a node, or move with the arrow keys.");
+    if(field?.damage)readout=tr("颜色表示节点相连键受拉刚度损失的平均值，范围 0–100%。","Color shows the mean tensile stiffness loss of bonds incident on a node, from 0 to 100%.");
     if(hover && field){
       const i=Math.round((hover[0]-fields.x0)/fields.h),j=Math.round((hover[1]-fields.z0)/fields.h);
       if(i>=0&&i<fields.nx&&j>=0&&j<fields.ny){
         const off=4*(j*fields.nx+i),a=field.data.getInt16(off,true),b=field.data.getInt16(off+2,true);
         readout=a===fields.missing?tr("探针位于缺口内。","Probe inside notch."):
           "Y "+(fields.x0+i*fields.h)+" · Z "+(fields.z0+j*fields.h)+" mm   |   uY "+(a*fields.quantum).toFixed(2)+" · uZ "+(b*fields.quantum).toFixed(2)+" µm";
+        if(a!==fields.missing && field.damage)readout+="   |   D "+(100*fields.damageQuantum*field.damage.getUint16(off/2,true)).toFixed(2)+"%";
       }
     }
     byId("probe").textContent=readout;
@@ -175,6 +208,7 @@
     const f=frames[index];slider.value=index+1;slider.setAttribute("aria-valuetext",atlasT("第 "+f.n+" 帧，照片 "+f.photo));
     byId("frameLabel").textContent=f.n+" / "+frames.length;byId("photo").textContent="PHOTO "+f.photo;
     byId("count").textContent=f.count.toLocaleString("en-US");byId("added").textContent="+"+f.newBonds.length;
+    if(currentDataset==="cohesive")byId("softeningCount").textContent=f.softening.toLocaleString("en-US");
     byId("prev").disabled=index===0;byId("next").disabled=index===frames.length-1;
     currentPoints=aggregate(index);updateCharts(index);draw();
   }
@@ -194,4 +228,8 @@
   byId("zoom").addEventListener("change",()=>{hover=null;draw();});
   document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
   new ResizeObserver(draw).observe(canvas);update(index);
+  const requested=initialUrl.searchParams.get("dataset");
+  if(requested==="cohesive" || requested==="fine"){
+    meshPicker.value=requested;chooseDataset(requested,true);
+  }
 })();

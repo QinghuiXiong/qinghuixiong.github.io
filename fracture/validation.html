@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="validation.css">
   <script defer src="locale.js?v=3"></script>
   <script defer src="nav.js?v=3"></script>
-  <script defer src="validation.js"></script>
+  <script defer src="validation.js?v=2"></script>
 </head>
 <body data-page="validation">
   <header id="mast"></header>
@@ -21,6 +21,7 @@
       <button type="button" role="tab" id="tab-path" aria-controls="panel-path" aria-selected="true" data-en="Crack path">裂纹路径</button>
       <button type="button" role="tab" id="tab-timing" aria-controls="panel-timing" aria-selected="false" data-en="Onset timing">起裂时间</button>
       <button type="button" role="tab" id="tab-accuracy" aria-controls="panel-accuracy" aria-selected="false" data-en="Model accuracy">模型精度</button>
+      <button type="button" role="tab" id="tab-upgrade" aria-controls="panel-upgrade" aria-selected="false" data-en="Model upgrade">改进模型</button>
     </div>
     <section id="panel-path" role="tabpanel" aria-labelledby="tab-path" tabindex="0">
       <div class="validation-split">
@@ -102,6 +103,36 @@
           <p data-en="On the 2.5 mm mesh, a linear-elastic Q4 calculation uses the maximum principal stress of a tensor averaged over a 5 mm radius. It crosses the independently measured 4.1 MPa strength at the upper right corner in photo 871, matching the first PD bond failure. Increasing the radius to 12.5 mm delays the crossing to photo 1251.">在 2.5 mm 网格上，线弹性 Q4 有限元对半径 5 mm 内的应力张量取平均，再求最大主应力。该指标在照片 871 首次于右槽上角超过独立测得的 4.1 MPa 强度，与近场模型首断一致。将半径改为 12.5 mm，越阈延至照片 1251。</p>
         </div>
       </div>
+    </section>
+    <section id="panel-upgrade" role="tabpanel" aria-labelledby="tab-upgrade" tabindex="0" hidden>
+      <div class="validation-split">
+        <figure class="path-figure">
+          <a href="assets/cohesive-ridge.png" target="_blank" rel="noopener" aria-label="放大三组位移跃变位置" data-en-label="Enlarge the three displacement-jump profiles">
+            <img src="assets/cohesive-ridge.png" alt="同一竖向位移跳变算法下，原模型的峰值接近水平，双线性模型产生了上弯，实验脊线整体仍高于预测。" data-en-alt="With the same vertical displacement-jump operator, the original profile stays level. The bilinear model bends upward but remains below the measured ridge.">
+          </a>
+          <figcaption><span data-en="Stage (a), Face 1. Lines join the peak vertical displacement jumps at 13 sections on a common sampling grid. Background: measured displacement.">阶段 (a)，第 1 面。三条线连接同一取样网格上 13 个截面的竖向位移跳变峰值。底图为实测位移。</span> <a href="https://zenodo.org/records/3233491" target="_blank" rel="noopener">M. Poncelet · CC BY 4.0 ↗</a></figcaption>
+        </figure>
+        <div class="validation-copy">
+          <h2 data-en="A bond can soften before it separates">让受拉键逐渐软化</h2>
+          <p data-en="The original model removed a bond at its force peak. The new tensile law rises to a peak and then softens to zero. Unloading retains the damage, and a closed bond can carry compression. Two independent mortar tests set the material targets: 4.1 MPa flexural tensile strength as a proxy for the peak tensile traction and 0.1146 N/mm fracture energy. The specimen’s crack path and timing were reserved for scoring.">原模型在键力达到峰值时立即断键。新模型让受拉键在峰值后逐渐失去承载力，卸载时保留损伤，闭合后可再次承压。材料标定使用两项独立试验量：用弯曲抗拉强度 4.1 MPa 近似峰值拉应力，用断裂能 0.1146 N/mm 约束分离做功。试件裂纹路径和张开时序留作检验。</p>
+          <table><caption data-en="Test 2 · fixed 2.5 mm lattice">Test 2 · 同一 2.5 mm 网格</caption>
+            <thead><tr><th scope="col" data-en="Observable">观测量</th><th scope="col" data-en="Original">原模型</th><th scope="col" data-en="Bilinear">双线性</th><th scope="col" data-en="Measured">实验</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-en="Displacement-ridge rise (mm)">位移跃变脊线上升（mm）</th><td>0</td><td>12.5</td><td>15.0</td></tr>
+              <tr><th scope="row" data-en="Mean vertical path error (mm)">脊线位置平均绝对误差（mm）</th><td>15.38</td><td>9.42</td><td>—</td></tr>
+              <tr><th scope="row" data-en="Face 2 opening (record)">第 2 面达到张开阈值（记录）</th><td>57</td><td>69</td><td>≈71–76</td></tr>
+            </tbody>
+          </table>
+          <p data-en="On Face 2, both the model boundary inputs and the measured movie come from the same surface. The gate requires simultaneous opening of 5 µm at 5 and 10 mm inward from the notch, after 1 mm smoothing. Movie record numbers are inferred from boundary motion. The bilinear result is closer in all 12 registration and smoothing variants and falls inside the estimated interval in one.">第 2 面的边界输入和实测动图来自同一表面。两者都经过 1 mm 平滑，要求距缺口 5 和 10 mm 两处同时张开 5 µm。实验记录号由边界位移反推。12 种配准和平滑组合中，新模型均更靠近实验区间，其中一组落入区间。</p>
+          <a id="cohesive-replay" class="validation-source" href="experiment.html?dataset=cohesive" data-en="Play the calibrated model ↗">打开标定模型回放 ↗</a>
+        </div>
+      </div>
+      <details open><summary data-en="What improved, and what still disagrees">模型改善了哪些量，哪些仍有偏差</summary>
+        <p data-en="Across 610 interior locations on Face 1, vertical displacement RMSE falls from 5.74 to 3.69 µm, while horizontal RMSE rises from 3.45 to 3.90 µm. Only four bonds have fully separated by record 88, covering two of the 13 sections. The upward turn visible on the plot is a displacement feature. Halving the loading increment gives the same 12.5 mm rise and 9.42 mm mean error. Evidence here covers a single specimen.">第 1 面 610 个内部位置上，竖向位移均方根误差从 5.74 降至 3.69 µm，水平误差从 3.45 增至 3.90 µm。到第 88 条记录，只有 4 条键完全分离，覆盖 13 个截面中的 2 个。图中可以确认的上弯来自位移场。把每次加载增量减半后，上升量仍为 12.5 mm，平均偏差仍为 9.42 mm。这次对照只覆盖一个试件。</p>
+        <p data-en="A control that changed compression alone removed all 644 compressive failures seen in the original run through record 88. Its Face 1 opening still crossed at record 49 and its displacement ridge stayed level. The bilinear model also begins softening 95 bonds in the nominally elastic first cycle. Its shear and vertical force ranges are 3.49 and 9.48 kN, compared with the measured 3.06 and 9.05 kN.">单独改变受压响应，原模型到第 88 条记录的 644 次压断全部消失，但第 1 面的局部张开仍在第 49 条记录越阈，位移跃变线仍接近水平。双线性模型也有局限：在预期弹性的首个循环内，已有 95 条键开始软化；其剪切和竖向力幅为 3.49 和 9.48 kN，实测为 3.06 和 9.05 kN。</p>
+        <p data-en="As a separate control, a Q4 crack-band model used the same strength and fracture energy. It also crossed the Face 2 opening threshold at record 69, but its Face 1 displacement ridge rose only 2.5 mm. The timing improvement transferred between these formulations more readily than the curved displacement pattern.">作为另一项对照，Q4 裂带有限元采用相同强度和断裂能，第 2 面也在记录 69 达到张开阈值，但第 1 面的位移跃变线仅上升 2.5 mm。这两种模型对张开时刻给出了相近的结果，对上弯幅度则仍有明显分歧。</p>
+        <a class="validation-source" href="assets/model-upgrade.zip" download data-en="Download model, inputs and numerical checks ↓">下载模型、输入与数值检验 ↓</a>
+      </details>
     </section>
   </main>
 </body>

@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="telemetry.css">
   <script defer src="locale.js?v=3"></script><script defer src="nav.js?v=3"></script>
   <script defer src="assets/replay.js"></script><script defer src="assets/fields.js"></script>
-  <script defer src="drawing.js"></script><script defer src="telemetry.js"></script><script defer src="replay-view.js?v=2"></script>
+  <script defer src="drawing.js"></script><script defer src="telemetry.js?v=2"></script><script defer src="replay-view.js?v=3"></script>
 </head>
 <body data-page="experiment">
   <header id="mast"></header>
@@ -19,17 +19,21 @@
       <section class="scope">
         <div class="instrument-head"><span>近场动力学计算 · Face 1</span><span id="photo"></span></div>
         <div class="plot-tools">
-          <label for="meshDataset">网格间距</label>
-          <select id="meshDataset"><option value="coarse">2.50 mm</option><option value="fine">1.25 mm</option></select>
-          <label for="field">求解位移分量</label>
+          <label for="meshDataset" data-replay-en="Model and mesh">模型与网格</label>
+          <select id="meshDataset">
+            <option value="coarse" data-replay-en="Original · 2.50 mm">原模型 · 2.50 mm</option>
+            <option value="fine" data-replay-en="Original · 1.25 mm">原模型 · 1.25 mm</option>
+            <option value="cohesive" data-replay-en="Bilinear cohesive · 2.50 mm">双线性内聚 · 2.50 mm</option>
+          </select>
+          <label for="field" data-replay-en="Field">显示场</label>
           <select id="field">
-            <option value="z">竖向位移</option><option value="y">水平位移</option><option value="bonds">仅显示断键点</option>
+            <option value="z">竖向位移</option><option value="y">水平位移</option><option value="damage" hidden disabled data-replay-en="Nodal tensile damage">节点受拉损伤</option><option value="bonds">仅显示断键点</option>
           </select>
           <label for="zoom">视域</label><select id="zoom"><option value="all">完整试件</option><option value="right">右槽尖</option><option value="left">左槽尖</option></select>
         </div>
         <div class="stage replay"><canvas id="replayCanvas" tabindex="0" role="img" aria-label="位移与断键分布"></canvas></div>
         <div id="probe" class="probe-readout" aria-label="节点读数"></div>
-        <div class="instrument-foot"><span><b class="failure-key tension"></b> 受拉失效</span><span><b class="failure-key compression"></b> 受压失效</span><span class="units">Y–Z / mm</span></div>
+        <div class="instrument-foot"><span><b class="failure-key tension"></b> <span id="tensionLabel">受拉失效</span></span><span id="compressionKey"><b class="failure-key compression"></b> 受压失效</span><span class="units">Y–Z / mm</span></div>
       </section>
       <aside class="panel replay-panel">
         <div class="panel-title"><h2>加载回放</h2><span class="counter" id="frameLabel"></span></div>
@@ -41,7 +45,8 @@
           <select id="speed" aria-label="回放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
           <button id="first">定位首次断键</button>
         </div>
-        <div class="live-stats"><div><small>累计断键</small><strong id="count"></strong></div><div><small>本帧新增</small><strong id="added"></strong></div></div>
+        <div class="live-stats"><div><small id="countLabel">累计断键</small><strong id="count"></strong></div><div><small>本帧新增</small><strong id="added"></strong></div></div>
+        <p id="softeningStatus" class="fine" hidden><span data-replay-en="Partially softened, retaining tensile stiffness">已软化、仍有抗拉刚度</span> · <output id="softeningCount"></output></p>
         <figure class="observed"><a href="assets/observed.png" target="_blank" rel="noopener" aria-label="查看实验原始位移图摘录"><img src="assets/observed.png" alt="试验 Face 1 第一阶段的两个实测位移分量，右槽尖附近可见不连续"></a><figcaption>实验观测 · 第一阶段 Face 1 位移场 ↗</figcaption></figure>
         <p class="fine">作者报告第一条可见裂纹在试验开始约 5,500 s 后出现。此处滑块显示从照片 31 起算的模型回放。 <a href="validation.html">查看实验验证 <span>→</span></a></p>
       </aside>

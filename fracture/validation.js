@@ -6,6 +6,9 @@
     for (const node of document.querySelectorAll("[data-en-alt]")) node.alt = node.dataset.enAlt;
   }
 
+  const replay = new URL("experiment.html", location.href);
+  replay.search = new URLSearchParams({dataset:"cohesive", lang:atlasLang, from:"validation"});
+  document.getElementById("cohesive-replay").href = replay;
   const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
   const names = tabs.map(tab => tab.id.slice(4));
   function show(name) {
