@@ -1,6 +1,7 @@
 /* Mirrors the host site's explicit language and saved preference. */
 (() => {
   const dictionary={
+    "查看实验验证": "View experimental validation",
     "2.5 mm 网格的 87 帧中，自由节点力密度残差最大为 9.67 × 10⁻⁸ N/mm³。浏览器中的位移取整至 0.01 µm。":"Across the 87 records on the 2.5 mm mesh, the maximum residual force density at a free node was 9.67 × 10⁻⁸ N/mm³. Displayed nodal values are rounded to 0.01 µm.",
     "2.50 mm · 平衡核验":"2.50 mm · equilibrium audit",
     "1.25 mm · 平衡核验":"1.25 mm · equilibrium audit",
@@ -55,7 +56,7 @@
   "累计断键": "Broken bonds",
   "本帧新增": "New this frame",
   "实验观测 · 第一阶段 Face 1 位移场 ↗": "Measured displacement · Face 1, stage A ↗",
-  "实验图显示右侧起裂，未标注首裂的确切帧。时间轴仅控制计算回放。": "The experimental image shows the first crack on the right. Its exact onset frame is unknown. The slider controls the simulation record.",
+  "作者报告第一条可见裂纹在试验开始约 5,500 s 后出现。此处滑块显示从照片 31 起算的模型回放。": "The authors report the first visible crack after about 5,500 s on the test clock. This slider uses model time measured from photo 31.",
   "数据出处 ↗": "Source ↗",
   "Fracture Atlas · 双缺口断裂实验室": "Fracture Atlas · Qinghui Xiong",
   "双缺口断裂实验室": "The double-notch fracture lab",
@@ -108,7 +109,7 @@
   "互动模拟台用二维弹簧格点即时计算。操作夹具会改变位移边界，局部拉伸过大时连接会断开。纯拉伸时四个槽角同时首断。纯剪切或转动时，夹具角点也可能先断。": "The live simulator solves a damped two-dimensional spring lattice. Moving the grip changes its prescribed displacement. A bond breaks irreversibly when its local tensile strain exceeds the threshold. Under pure tension the four notch corners fail together. Shear or rotation can trigger failure at the grips first.",
   "实验对照怎样得到": "How the replay was computed",
   "在 200 × 150 × 50 mm 砂浆试件的二维截面上，以 2.5 mm 间距和 12.5 mm 作用半径建立近场动力学模型。按 Face 1 的实测位移顺序加载，每次移除越过阈值的键后重新求平衡。": "The replay uses a 2D peridynamic model of the 200 × 150 × 50 mm mortar section, with 2.5 mm spacing and a 12.5 mm horizon. Each recorded Face 1 displacement is imposed in order. After every batch of bond failures the solver restores equilibrium.",
-  "独立均匀材料算例给出的等效模量为 40.21 GPa。将初始刚度校正至 20.03 GPa 后，模型预测右槽先断键。仅比较夹具开口也偏向右侧，单凭方向吻合还无法判定裂纹轨迹、起裂时间或模型优越性。": "A homogeneous lattice test gave an effective modulus of 40.21 GPa. After calibration to 20.03 GPa the right notch failed first. The grip opening alone also favors the right. Agreement on side leaves the crack path, timing and comparative model accuracy unresolved.",
+  "均匀材料试算得到的等效模量为 40.21 GPa。把刚度校准到实测的 20.03 GPa 后，右槽先断键，夹具开口也预示了这一侧。进一步与实测位移图对照，距右槽 5–35 mm 的区段内，实验裂纹特征上抬 13.5 mm，模型损伤带只上抬 1.25 mm。": "The homogeneous lattice gave an effective modulus of 40.21 GPa. After calibration to the measured 20.03 GPa, the first bond failed at the right notch, also the side favored by the grip opening. Between 5 and 35 mm inward from that notch, the experimental crack feature rose 13.5 mm. The center of the modeled damage band rose just 1.25 mm.",
   "下载回放 JSON ↓": "Download replay JSON ↓",
   "文献与数据授权": "References & licensing",
   "Bhattacharya、Lipton 与 Diehl ↗": "Bhattacharya, Lipton & Diehl ↗",
@@ -143,7 +144,7 @@
   "前 15 帧 · 未损伤阶段": "First 15 records · before damage",
   "网格间距": "Mesh spacing",
   "试验": "Experiment",
-  "精化检验覆盖初始循环。87 帧损伤回放使用 2.5 mm 网格；后续裂纹位置的网格误差仍待量化。": "The refinement study covers the initial cycle. The 87-frame damage replay uses the 2.5 mm mesh. Spatial error in the later fracture pattern remains unquantified.",
+  "精化检验覆盖初始循环。87 帧损伤回放使用 2.5 mm 网格。路径对照衡量了该网格与实验的差距；后续裂纹形状对网格间距的敏感性仍待检验。": "The refinement study covers the initial cycle. The 87-frame damage replay uses the 2.5 mm mesh. The path comparison measures discrepancy from the experiment on this mesh. Sensitivity of the later crack shape to mesh spacing remains open.",
   "逐帧平衡核验": "Frame equilibrium audit",
   "在 200 × 150 mm 的二维截面上按 2.5 mm 间距离散化，取 12.5 mm 作用半径，反力按 50 mm 厚度换算。根据 Face 1 上下边缘的相机位移依次加载，每次移除越过阈值的键后重新求平衡。": "The 200 × 150 mm section is discretized at 2.5 mm with a 12.5 mm horizon. Reactions use the 50 mm specimen thickness. The upper and lower Face 1 camera displacements drive each load step. Equilibrium is restored after every round of bond removal.",
   "回放中的色场是求解得到的节点位移，单位为 µm。放大显示沿用原计算网格。圆点表示离散损伤位置，实验位移场中的局部不连续才是用于判断实际开裂的观测依据。": "Replay colors encode solved nodal displacement in µm. Zoom preserves the computational grid. The points mark discrete model damage. Local discontinuities in the experimental displacement field provide the observational evidence for cracking."

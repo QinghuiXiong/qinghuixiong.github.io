@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title data-en="Experimental validation · Fracture Atlas">实验验证 · Fracture Atlas</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="validation.css">
+  <script defer src="locale.js?v=3"></script>
+  <script defer src="nav.js?v=3"></script>
+  <script defer src="validation.js"></script>
+</head>
+<body data-page="validation">
+  <header id="mast"></header>
+  <main class="wrap inner validation">
+    <div class="page-head">
+      <div><p class="eyebrow"><i></i> CARPIUC / TEST 2</p><h1 data-en="Experimental validation">实验验证</h1></div>
+      <a class="next" href="assets/validation-data.zip" download data-en="Download results ZIP ↓">下载核验数据 ZIP ↓</a>
+    </div>
+    <div class="validation-tabs" role="tablist" aria-label="验证问题" data-en-label="Validation questions">
+      <button type="button" role="tab" id="tab-path" aria-controls="panel-path" aria-selected="true" data-en="Crack path">裂纹路径</button>
+      <button type="button" role="tab" id="tab-timing" aria-controls="panel-timing" aria-selected="false" data-en="Onset timing">起裂时间</button>
+      <button type="button" role="tab" id="tab-accuracy" aria-controls="panel-accuracy" aria-selected="false" data-en="Model accuracy">模型精度</button>
+    </div>
+    <section id="panel-path" role="tabpanel" aria-labelledby="tab-path" tabindex="0">
+      <div class="validation-split">
+        <figure class="path-figure">
+          <a href="assets/path-comparison.png" target="_blank" rel="noopener" aria-label="放大路径对照图" data-en-label="Enlarge the path comparison">
+            <img src="assets/path-comparison.png" alt="在阶段 (a) 实测竖向位移图中，实验跃变向左上方延伸，计算断键中心接近水平。" data-en-alt="Stage (a) measured vertical displacement. The observed jump bends upward to the left while the computed tensile-damage median stays nearly horizontal.">
+          </a>
+          <figcaption><span data-en="Face 1, stage (a). Colors show the measured vertical displacement. The overlay uses specimen coordinates.">Face 1，阶段 (a)。底图为实验竖向位移，叠加线采用试件坐标。</span> <a href="https://zenodo.org/records/3233491" target="_blank" rel="noopener">M. Poncelet · CC BY 4.0 ↗</a></figcaption>
+        </figure>
+        <div class="validation-copy">
+          <h2 data-en="The model underpredicts the upward turn">模型低估了右裂纹的上弯</h2>
+          <p data-en="Across 13 sections between 5 and 35 mm inward from the right notch, the measured displacement-jump ridge rises 13.50 mm. The median height of failed tensile bonds rises 1.25 mm.">在距右槽口向内 5–35 mm 的 13 个截面上，实验位移跃变脊线上升 13.50 mm，模型受拉断键的中位高度仅上升 1.25 mm。</p>
+          <table><caption data-en="Mean absolute vertical discrepancy over the 13 sections">13 个截面的平均绝对竖向偏差</caption><thead><tr><th scope="col" data-en="Path estimate">路径估计</th><th scope="col">MAE / mm</th></tr></thead><tbody>
+            <tr><th scope="row" data-en="Tensile-damage median">受拉断键中位线</th><td>15.01</td></tr>
+            <tr><th scope="row" data-en="Horizontal from upper corner">从槽口上角水平延伸</th><td>12.70</td></tr>
+            <tr><th scope="row" data-en="Horizontal from slot center">从槽口中心水平延伸</th><td>15.20</td></tr>
+          </tbody></table>
+          <p data-en="Referencing each path to its own first section removes the starting-height offset. The shape error is 7.21 mm for the model and 7.40 mm for a horizontal line.">以各条路径的首个截面为高度零点后，模型的形状误差为 7.21 mm，水平线为 7.40 mm。</p>
+        </div>
+      </div>
+      <details><summary data-en="Registration, section selection and a field cross-check">图像配准、截面选择与位移场交叉检验</summary>
+        <p data-en="The section window extends 5–40 mm inward at 2.5 mm spacing. Thirteen of 15 sections pass the two-color-level contrast criterion. Positions use the published axes and the upper right-notch tip as an anchor. The archived model endpoint is photo 1751 (record 87). Records 88–91 give the same damage-median discrepancy.">以原图坐标轴和右槽上角配准，在向内 5–40 mm 的固定窗口每隔 2.5 mm 取一个截面。15 个截面中，13 个通过至少两个色阶的对比度要求。主比较采用存档末帧照片 1751（第 87 个记录），第 88–91 帧得到相同的断键中位线误差。</p>
+        <p data-en="Applying the same 2.5 mm adjacent-row displacement-jump detector to both fields gives a measured rise of 15.0 mm and a computed rise of 0.0 mm. With a separate two-notch registration, the damage-median MAE is 15.68 mm. These sections come from one specimen.">把相同的 2.5 mm 相邻行位移差算法应用于实验场和计算场，得到的跃变峰分别上升 15.0 mm 和 0.0 mm。改用两槽中心配准，断键中位线 MAE 为 15.68 mm。这些截面均取自同一件试件。</p>
+        <a class="validation-source" href="assets/path-reproduction.zip" download data-en="Download the path reproduction package ↓">下载路径复算包 ↓</a>
+      </details>
+    </section>
+    <section id="panel-timing" role="tabpanel" aria-labelledby="tab-timing" tabindex="0" hidden>
+      <div class="validation-split">
+        <div class="validation-copy">
+          <h2 data-en="First bond failure and visible cracking">首条断键与可见起裂</h2>
+          <p data-en="The authors report the first macroscopic crack at about 5,500 s on the machine clock and the second at about 13,500 s. In the model the first bond fails on the right at photo 871, 4,200 s after photo 31.">作者报告机器时钟约 5,500 s 出现第一条宏观裂纹，约 13,500 s 出现第二条。模型首条断键位于右侧，对应照片 871，距照片 31 为 4,200 s。</p>
+          <p data-en="Early measured force and boundary or grip displacement signals give clock offsets of +225 to +510 s. On the machine clock, the first modeled bond failure occurs at an estimated 4,425–4,710 s, about 0.8–1.1 ks before the reported macroscopic crack.">用早期实测力与边界或夹具位移信号配准，相机转为机器时间的偏移估计为 +225 至 +510 s。模型首根断键对应的机器时间约为 4,425–4,710 s，比报告的宏观起裂约早 0.8–1.1 ks。</p>
+          <a class="validation-source" href="https://doi.org/10.1016/j.cemconres.2019.105867" target="_blank" rel="noopener" data-en="Published experiment and event times ↗">实验论文与事件时间 ↗</a>
+        </div>
+        <div class="validation-copy">
+          <h3 data-en="When does the model develop a measurable opening?">模型何时形成可辨识的张开？</h3>
+          <table><caption data-en="Computed opening on the camera and machine clocks">模型张开指标对应的相机及机器时间</caption><thead><tr><th scope="col" data-en="Threshold / µm">阈值 / µm</th><th scope="col" data-en="Photo">照片</th><th scope="col" data-en="Camera / s">相机 / s</th><th scope="col" data-en="Machine estimate / s">机器时间估计 / s</th></tr></thead><tbody>
+            <tr><th scope="row">5.81</th><td>1031</td><td>5,000</td><td>5,225–5,510</td></tr>
+            <tr><th scope="row">8.72</th><td>1111</td><td>5,400</td><td>5,625–5,910</td></tr>
+            <tr><th scope="row">11.63</th><td>1151</td><td>5,600</td><td>5,825–6,110</td></tr>
+          </tbody></table>
+          <p data-en="The indicator removes an affine displacement gradient across the right-side strip. Opening must exceed the threshold in three adjacent columns for two consecutive records. The lowest threshold is compatible with the reported onset near 5,500 s. The two higher thresholds cross later. The ranges reflect clock alignment choices and provide neither exact trigger times nor confidence intervals. These comparisons cannot establish or calibrate a detection threshold.">在右侧条带中消去仿射位移梯度，要求连续三列、连续两帧超过张开阈值。最低阈值的时间范围与报告的约 5,500 s 相容，另两档较晚。表中范围来自时钟配准方式的差异，不能给出精确触发时间或统计置信区间，也不足以据此挑选或标定阈值。</p>
+        </div>
+      </div>
+      <details open>
+        <summary data-en="Matched opening criterion · model crosses at record 49, Face 2 between about 71 and 76">相同张开判据 · 模型第 49 记录达到，实验第 2 面约在第 71 至 76 记录间达到</summary>
+        <p data-en="We smoothed the measured and modeled vertical displacement fields over 1 mm. At both 5 and 10 mm in from the right notch, the jump between adjacent rows had to reach 5 µm. The opposite-face DIC animation has no synchronized record numbers. Matching its first 17 images by boundary displacement places the experimental crossing between approximately records 71 and 76 under the primary registration. The model crosses earlier in all 12 registration and smoothing combinations. Visible cracking can precede a 5 µm opening at both interior stations.">实测和模型的竖向位移场均用 1 mm 尺度平滑，要求距右缺口 5 mm 和 10 mm 两处的相邻行位移差都达到 5 µm。试件另一面的 DIC 动图没有同步帧号。用边界位移匹配动图的前 17 幅图像，主配准下实验跨越阈值的时刻落在约第 71 至 76 记录之间。在全部 12 种配准和平滑组合中，模型均较早达到这一判据。作者可以在裂纹扩展到两个内部测点并张开 5 µm 之前观察到宏观起裂。</p>
+        <a class="validation-source" href="https://zenodo.org/records/3233491" target="_blank" rel="noopener" data-en="Archived displacement animation and boundary measurements ↗">实测位移动图与边界记录 ↗</a>
+      </details>
+    </section>
+    <section id="panel-accuracy" role="tabpanel" aria-labelledby="tab-accuracy" tabindex="0" hidden>
+      <div class="validation-split">
+        <div class="validation-copy">
+          <h2 data-en="Interior displacement errors">试件内部位移误差</h2>
+          <p data-en="Upper and lower boundary displacements select record 88 (photo 1771) as the closest match to stage (a). The published image has no synchronized frame ID. Its interior samples, spaced 5 mm apart, were held out of record selection and calibration.">用上下边界的位移匹配阶段 (a)，最接近的是第 88 个记录（照片 1771）。原图没有同步帧号。每隔 5 mm 取样的内部点均未参与选帧或模型校准。</p>
+          <p data-en="Displacements come from the published 64-level color maps. One color increment is about 2.34 µm for uY and 1.88 µm for uZ.">位移读自发表的 64 色阶图。一个色阶对应的位移在横向 uY 约为 2.34 µm，在竖向 uZ 约为 1.88 µm。</p>
+          <label class="sample-choice"><span data-en="Comparison region">评价区域</span>
+            <select id="validation-region">
+              <option value="interior" data-en="Interior · 610 locations">试件内部 · 610 个位置</option>
+              <option value="ligament" data-en="Right ligament · 110 locations">右侧韧带 · 110 个位置</option>
+            </select>
+          </label>
+          <table><caption data-en="Displacement RMSE, µm · lower is closer">位移均方根误差，µm · 越小越接近实验</caption><thead><tr><th scope="col" data-en="Model">模型</th><th scope="col">u<sub>Y</sub></th><th scope="col">u<sub>Z</sub></th></tr></thead><tbody id="model-table">
+            <tr><th scope="row" data-en="Peridynamics with damage">含损伤近场动力学</th><td>3.45</td><td>5.74</td></tr>
+            <tr><th scope="row" data-en="Intact linear peridynamics">完整线性近场动力学</th><td>4.47</td><td>4.84</td></tr>
+            <tr><th scope="row" data-en="Intact Q4 finite elements">完整 Q4 有限元</th><td>4.81</td><td>4.87</td></tr>
+            <tr><th scope="row" data-en="Boundary interpolation">边界位移插值</th><td>11.54</td><td>6.66</td></tr>
+          </tbody></table>
+          <p data-en="Against the intact peridynamic model, damage improves horizontal RMSE and worsens vertical RMSE over the interior. This direction holds for all 28 combinations of registration and nearby record examined.">相对完整近场模型，引入损伤降低了整个内部区域的水平 RMSE，却增大了竖向 RMSE。已检查的 28 组配准与邻近帧组合均保持这一方向。</p>
+        </div>
+        <div class="validation-copy">
+          <h3 data-en="Vertical reaction depends on the boundary input">竖向反力误差随边界输入改变</h3>
+          <table><caption data-en="Initial cycle, 1.25 mm mesh · absolute force-range error (kN)">初始循环，1.25 mm 网格 · 力幅绝对误差（kN）</caption><thead><tr><th scope="col" data-en="Boundary input">边界输入</th><th scope="col">PD</th><th scope="col">Q4</th></tr></thead><tbody>
+            <tr><th scope="row">Face 1</th><td>0.249</td><td>0.853</td></tr>
+            <tr><th scope="row" data-en="Average of both faces">两面平均</th><td>0.700</td><td>0.162</td></tr>
+          </tbody></table>
+          <p data-en="Both models use the same 12.5 mm grip strips. PD gives the smaller vertical range error under Face 1 loading, while Q4 gives the smaller error under the two-face average.">两种模型采用相同的 12.5 mm 夹持带。使用 Face 1 边界时，PD 的竖向力幅更接近实验。改用两面平均边界，Q4 的误差更小。</p>
+          <h3 data-en="An independent criterion also selects the right notch">独立起裂判据也指向右槽</h3>
+          <p data-en="On the 2.5 mm mesh, a linear-elastic Q4 calculation uses the maximum principal stress of a tensor averaged over a 5 mm radius. It crosses the independently measured 4.1 MPa strength at the upper right corner in photo 871, matching the first PD bond failure. Increasing the radius to 12.5 mm delays the crossing to photo 1251.">在 2.5 mm 网格上，线弹性 Q4 有限元对半径 5 mm 内的应力张量取平均，再求最大主应力。该指标在照片 871 首次于右槽上角超过独立测得的 4.1 MPa 强度，与近场模型首断一致。将半径改为 12.5 mm，越阈延至照片 1251。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

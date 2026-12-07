@@ -1,0 +1,18 @@
+.validation{--validation-rule:rgba(35,40,45,.22)}
+.validation-tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--validation-rule);padding-bottom:12px;margin-bottom:20px}
+.validation-tabs button,.sample-choice select{font:600 13px var(--sans);color:var(--ink);background:transparent;border:1px solid var(--validation-rule);border-radius:0;padding:7px 12px}
+.validation-tabs button[aria-selected=true]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.validation-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start;gap:clamp(24px,3vw,48px)}
+.validation-copy{min-width:0}.validation-copy>h2,.validation-copy>h3{margin:0 0 8px;font:700 clamp(19px,1.7vw,27px)/1.25 var(--sans);letter-spacing:-.015em}
+.validation-copy>h3{font-size:clamp(17px,1.3vw,21px)}
+.validation-copy p,.validation details p{font-size:14px;line-height:1.65;color:var(--ink);margin:8px 0 14px}
+.validation .path-figure{margin:0}.path-figure img{display:block;width:100%;height:auto;background:white;border:1px solid var(--validation-rule)}
+.path-figure figcaption,.validation-source,.validation details{font-size:12px;line-height:1.6}
+.path-figure figcaption{margin-top:8px;color:#52584e}.path-figure figcaption a,.validation-source{color:#213c81;text-decoration:underline;text-underline-offset:.15em}
+.validation table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}.validation caption{font-weight:600;text-align:left;margin:0 0 6px;color:#494f45}
+.validation th,.validation td{padding:7px 9px;border-bottom:1px solid var(--validation-rule);vertical-align:top;text-align:right;font-variant-numeric:tabular-nums}
+.validation th:first-child{text-align:left;padding-left:0}.validation thead{border-top:1px solid var(--ink)}.validation tbody th{font-weight:450}.validation td{font-family:var(--mono)}
+.validation details{border-top:1px solid var(--validation-rule);margin-top:20px;padding:10px 0}.validation summary{font-weight:650;cursor:pointer}.validation details p{max-width:95ch}
+.sample-choice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}.sample-choice select{padding:5px;background:var(--bg)}
+@media(max-width:760px){.validation-split{grid-template-columns:1fr;gap:16px}.validation-tabs{margin-bottom:14px}.validation .page-head{align-items:flex-start}.validation .page-head .next{font-size:10px}.validation-copy p,.validation details p{font-size:13px;line-height:1.55}.validation table,.sample-choice{font-size:12px}.validation-tabs button{padding:6px 9px}}
+@media(max-width:480px){#panel-timing th,#panel-timing td{padding:6px 3px}#panel-timing th:last-child,#panel-timing td:last-child{padding-right:0}}
