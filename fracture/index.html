@@ -1,8 +1,48 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fracture Atlas · 双缺口断裂实验室</title><link rel="stylesheet" href="style.css"><script defer src="locale.js"></script><script defer src="nav.js"></script><script defer src="assets/replay.js"></script><script defer src="drawing.js"></script><script defer src="cover.js"></script></head>
-<body data-page="index"><header id="mast"></header><main class="cover wrap">
-<div class="cover-copy"><p class="eyebrow"><i></i> COMPUTATIONAL FRACTURE MECHANICS</p>
-<h1 lang="en" class="display">Fracture<br><em>Atlas.</em></h1><h2>双缺口断裂实验室</h2>
-<p class="intro">两道缺口，同一块砂浆。亲手改变加载方向，观察哪一侧先达到断裂阈值，再与真实试验对照。</p>
-<div class="actions"><a class="button hot" href="lab.html">进入模拟台 <span>↗</span></a><a class="textlink" href="experiment.html">看实验回放 <span>→</span></a></div></div>
-<figure class="cover-figure"><div class="figure-top"><span>SPECIMEN VIEW</span><span>Y–Z / mm</span></div><canvas id="coverCanvas" role="img" aria-label="双缺口砂浆试件轴测示意图，橙色线段标出真实计算记录里的断键投影"></canvas><figcaption><span><b class="dot"></b> <span id="coverCaption">Face 1 · 断键投影</span></span><span>CARPIUC / TEST 2</span></figcaption></figure>
-</main><footer class="foot wrap"><span>Q. XIONG <i>/</i> FRACTURE ATLAS</span><a href="method.html">模型、数据与出处 ↗</a></footer></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fracture Atlas · 双缺口断裂实验室</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="locale.js?v=2"></script>
+  <script defer src="nav.js"></script>
+  <script defer src="assets/replay.js"></script>
+  <script defer src="drawing.js"></script>
+  <script defer src="cover.js?v=2"></script>
+  <script defer src="observations.js"></script>
+</head>
+<body data-page="index">
+  <header id="mast"></header>
+  <main class="cover wrap">
+    <article class="cover-copy">
+      <p class="eyebrow"><i></i> FRACTURE ATLAS</p>
+      <h1 class="project-title">双缺口砂浆断裂模拟</h1>
+      <p class="project-lede">我研究的是一块带有两个相对缺口的砂浆试件。即使两个缺口形状相同，夹具施加的拉伸、剪切和转动也会让两侧承受不同的局部变形。我想知道，仅凭试件边界上测到的位移，能否预测哪一侧先发生损伤，以及整个试件会对夹具产生多大的反力。</p>
+      <p class="project-lede">我用 CARPIUC Test 2 的相机记录驱动近场动力学计算，在每个加载状态下求解材料内部的位移，再移除达到失效阈值的连接并重新求平衡。图上的每个失效位置都能追溯到一条计算记录。访客可以在模拟台亲手改变加载方式，也可以在实验回放里对照位移场、断键分布和反力曲线，检查预测与实验在哪些方面吻合。</p>
+      <div class="actions">
+        <a class="button hot" href="lab.html">自主加载模拟 <span>↗</span></a>
+        <a class="textlink" href="experiment.html">实验数据回放 <span>→</span></a>
+      </div>
+    </article>
+    <figure class="cover-figure">
+      <div class="figure-top">
+        <div class="figure-views" role="group" aria-label="图像来源">
+          <button type="button" data-figure-view="model" aria-pressed="true">计算断键</button>
+          <button type="button" data-figure-view="measured" aria-pressed="false">实测位移场</button>
+        </div>
+        <span>Y–Z / mm</span>
+      </div>
+      <canvas id="coverCanvas" role="img" aria-label="断键中点按失效时受拉或受压分类，图中位置采用试件参考坐标。"></canvas>
+      <div id="measuredView" hidden>
+        <label for="dicStage">实验阶段</label>
+        <select id="dicStage" aria-label="实验阶段"><option value="a">(a)</option><option value="b">(b)</option><option value="c">(c)</option><option value="d">(d)</option></select>
+        <img id="dicImage" alt="Face 1 实验竖向位移场" decoding="async">
+        <p id="dicNote"></p>
+      </div>
+      <figcaption><span id="coverCaption">近场动力学计算 · Face 1</span><span id="dicCredit" hidden><a href="https://doi.org/10.5281/zenodo.3233491" target="_blank" rel="noopener">M. Poncelet · CC BY 4.0 ↗</a></span><span>CARPIUC / TEST 2</span></figcaption>
+    </figure>
+  </main>
+  <footer class="foot wrap"><span>Q. XIONG <i>/</i> FRACTURE ATLAS</span><a href="method.html">模型、数据与出处 ↗</a></footer>
+</body>
+</html>

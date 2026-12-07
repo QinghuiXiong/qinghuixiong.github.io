@@ -1,0 +1,293 @@
+{
+  "dataset": "CARPIUC TEST 2 \u2013 Face 1",
+  "record_range": [
+    1,
+    15
+  ],
+  "photos": [
+    31,
+    311
+  ],
+  "components": [
+    "FY",
+    "FZ"
+  ],
+  "meshes": [
+    {
+      "h_mm": 2.5,
+      "horizon_mm": 12.5,
+      "g2_scale": 0.4981306990813157,
+      "amplitude_kN": [
+        3.4584219610652416,
+        9.390589816397103
+      ],
+      "photo151_kN": [
+        2.840616863526929,
+        8.164220391421836
+      ],
+      "max_residual_N_mm3": 9.714438896531175e-08,
+      "max_imbalance_N": 0.0002906102930637644,
+      "max_intact_ratio": 0.5842478967564967,
+      "elapsed_s": 5.750414199894294
+    },
+    {
+      "h_mm": 2.0,
+      "horizon_mm": 12.5,
+      "g2_scale": 0.4932892701190487,
+      "amplitude_kN": [
+        2.8963849722030552,
+        8.985890984637463
+      ],
+      "photo151_kN": [
+        2.3782493289289093,
+        7.840858582881379
+      ],
+      "max_residual_N_mm3": 7.658125812659566e-08,
+      "max_imbalance_N": 0.00016077517898338556,
+      "max_intact_ratio": 0.5891029602694395,
+      "elapsed_s": 13.941900199977681
+    }
+  ],
+  "experiment_cycle_amplitudes_kN": [
+    3.0552958957365117,
+    9.053002147397402
+  ],
+  "amplitude_change_percent": [
+    -16.251255491364947,
+    -4.309621010737659
+  ],
+  "fine_minus_experiment_percent": [
+    -5.201163126465344,
+    -0.7413138941895961
+  ],
+  "procedure": "Same measured edge traces; fixed physical horizon and grip prescription; independent bulk-modulus calibration on both lattices. Only the intact cycle is compared. The 2 mm lattice approximates slot and collar boundaries with different cell centres. Two spacings do not establish a continuum error bound.",
+  "aligned_refinement": {
+    "h_mm": 1.25,
+    "horizon_mm": 12.5,
+    "nodes": 18944,
+    "bonds": 2765568,
+    "g2_scale": 0.505281041657882,
+    "records": [
+      {
+        "record": 1,
+        "photo": 31,
+        "force_kN": [
+          -0.5931327919222575,
+          -0.8334170281925608
+        ],
+        "intact_ratio": 0.11115763746298297,
+        "residual_N_mm3": 1.2555308138637034e-11,
+        "imbalance_N": 1.1399833965697326e-08,
+        "newton": 3,
+        "cg": 22
+      },
+      {
+        "record": 2,
+        "photo": 51,
+        "force_kN": [
+          0.8418450064783081,
+          1.642925980580721
+        ],
+        "intact_ratio": 0.22293585692675266,
+        "residual_N_mm3": 3.2242906259781494e-11,
+        "imbalance_N": 3.120135261269752e-09,
+        "newton": 3,
+        "cg": 21
+      },
+      {
+        "record": 3,
+        "photo": 71,
+        "force_kN": [
+          0.7098155877191391,
+          2.759664158474464
+        ],
+        "intact_ratio": 0.2731339089680353,
+        "residual_N_mm3": 5.190676664532101e-11,
+        "imbalance_N": 2.4502242013113573e-08,
+        "newton": 3,
+        "cg": 22
+      },
+      {
+        "record": 4,
+        "photo": 91,
+        "force_kN": [
+          1.63780223898401,
+          4.216206667677214
+        ],
+        "intact_ratio": 0.3391272054784898,
+        "residual_N_mm3": 2.7150929681613034e-10,
+        "imbalance_N": 1.0890289559029043e-07,
+        "newton": 3,
+        "cg": 21
+      },
+      {
+        "record": 5,
+        "photo": 111,
+        "force_kN": [
+          1.7917808919501246,
+          5.793743489526057
+        ],
+        "intact_ratio": 0.4821106648745513,
+        "residual_N_mm3": 9.752253178150734e-09,
+        "imbalance_N": 3.8075386328273453e-06,
+        "newton": 3,
+        "cg": 19
+      },
+      {
+        "record": 6,
+        "photo": 131,
+        "force_kN": [
+          1.7732427373959392,
+          5.890260864646479
+        ],
+        "intact_ratio": 0.5054280756381146,
+        "residual_N_mm3": 1.4372391994169062e-08,
+        "imbalance_N": 5.396968845161609e-06,
+        "newton": 3,
+        "cg": 19
+      },
+      {
+        "record": 7,
+        "photo": 151,
+        "force_kN": [
+          2.7326865563515716,
+          8.093795726499351
+        ],
+        "intact_ratio": 0.6174796263014617,
+        "residual_N_mm3": 4.508264592369138e-08,
+        "imbalance_N": 2.701647645153571e-06,
+        "newton": 3,
+        "cg": 19
+      },
+      {
+        "record": 8,
+        "photo": 171,
+        "force_kN": [
+          2.359827041870045,
+          6.142588741366427
+        ],
+        "intact_ratio": 0.49999991432606816,
+        "residual_N_mm3": 1.3989364012085205e-08,
+        "imbalance_N": 2.6735951905720867e-06,
+        "newton": 3,
+        "cg": 19
+      },
+      {
+        "record": 9,
+        "photo": 191,
+        "force_kN": [
+          1.8601364850248614,
+          7.647435241836037
+        ],
+        "intact_ratio": 0.6125072224646485,
+        "residual_N_mm3": 4.956043680656719e-08,
+        "imbalance_N": 5.212943506194279e-06,
+        "newton": 3,
+        "cg": 19
+      },
+      {
+        "record": 10,
+        "photo": 211,
+        "force_kN": [
+          2.128363692559749,
+          5.403428538099049
+        ],
+        "intact_ratio": 0.43273192413688233,
+        "residual_N_mm3": 6.853170780852195e-09,
+        "imbalance_N": 1.4416764315683395e-06,
+        "newton": 3,
+        "cg": 19
+      },
+      {
+        "record": 11,
+        "photo": 231,
+        "force_kN": [
+          0.7406942414934575,
+          1.9003362588451487
+        ],
+        "intact_ratio": 0.19979402666510848,
+        "residual_N_mm3": 3.5386876157470993e-11,
+        "imbalance_N": 4.2098236008314416e-09,
+        "newton": 3,
+        "cg": 22
+      },
+      {
+        "record": 12,
+        "photo": 251,
+        "force_kN": [
+          0.28384390991153374,
+          2.6662612282493554
+        ],
+        "intact_ratio": 0.24529266749268827,
+        "residual_N_mm3": 7.164357525051896e-11,
+        "imbalance_N": 9.59846602199832e-09,
+        "newton": 3,
+        "cg": 22
+      },
+      {
+        "record": 13,
+        "photo": 271,
+        "force_kN": [
+          0.5438841730978795,
+          2.6336109941499455
+        ],
+        "intact_ratio": 0.2353654100373515,
+        "residual_N_mm3": 7.078003696673842e-11,
+        "imbalance_N": 1.5158548194449395e-08,
+        "newton": 3,
+        "cg": 22
+      },
+      {
+        "record": 14,
+        "photo": 291,
+        "force_kN": [
+          -0.43675630415344174,
+          0.7841622601400506
+        ],
+        "intact_ratio": 0.1247631955634815,
+        "residual_N_mm3": 9.602414596614466e-08,
+        "imbalance_N": 6.932338646947755e-05,
+        "newton": 2,
+        "cg": 14
+      },
+      {
+        "record": 15,
+        "photo": 311,
+        "force_kN": [
+          -0.33545426168416137,
+          -1.2079048041990086
+        ],
+        "intact_ratio": 0.11488015655520699,
+        "residual_N_mm3": 6.2525591055053766e-12,
+        "imbalance_N": 4.745970727526583e-09,
+        "newton": 3,
+        "cg": 22
+      }
+    ],
+    "elapsed_s": 36.41889470000751,
+    "amplitude_kN": [
+      3.3258193482738294,
+      9.30170053069836
+    ],
+    "photo151_kN": [
+      2.7326865563515716,
+      8.093795726499351
+    ],
+    "max_residual_N_mm3": 9.602414596614466e-08,
+    "max_imbalance_N": 6.932338646947755e-05,
+    "max_intact_ratio": 0.6174796263014617,
+    "amplitude_change_from_2p5_percent": [
+      -3.834194158036419,
+      -0.9465783027124863
+    ],
+    "amplitude_minus_experiment_percent": [
+      8.854247240498614,
+      2.747137129227961
+    ],
+    "coarse_solver_crosscheck_kN": [
+      1.4652604463094576e-08,
+      6.878130065501864e-08
+    ]
+  },
+  "aligned_refinement_note": "At h = 1.25 mm the cell faces again align with both the 5 mm machined slots and 12.5 mm displacement collars. Calibration uses the same homogeneous modulus target. Relative changes are spatial-sensitivity observations, not bounds."
+}

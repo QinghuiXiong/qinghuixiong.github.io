@@ -212,10 +212,10 @@ a {
 .hero h1 {
   max-width: 780px;
   margin: 0;
-  font-size: clamp(4.3rem, 10.7vw, 9.5rem);
+  font-size: clamp(2.5rem, 5.5vw, 5.15rem);
   font-weight: 850;
-  letter-spacing: -0.09em;
-  line-height: 0.77;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
 }
 
 .hero h1 span {
@@ -229,7 +229,7 @@ a {
 
 .hero h1.hero-name-zh {
   font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  font-size: clamp(5.6rem, 9.6vw, 8.7rem);
+  font-size: clamp(3rem, 5.5vw, 5.15rem);
   font-weight: 900;
   letter-spacing: 0.015em;
   line-height: 0.94;
@@ -1046,11 +1046,11 @@ a {
   }
 
   .hero h1 {
-    font-size: clamp(4rem, 22vw, 6.3rem);
+    font-size: clamp(2.45rem, 9vw, 4rem);
   }
 
   .hero h1.hero-name-zh {
-    font-size: clamp(4.6rem, 23vw, 7rem);
+    font-size: clamp(2.8rem, 10vw, 4rem);
     letter-spacing: 0;
   }
 

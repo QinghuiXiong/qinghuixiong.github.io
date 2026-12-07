@@ -1,0 +1,20 @@
+.history-panel{margin:20px 0 0;border-top:1px solid var(--line);padding-top:14px}
+.history-mobile-chooser{display:none}
+@media(max-width:620px){
+  .history-mobile-chooser{display:flex;gap:5px}
+  .history-mobile-chooser button{background:transparent;color:var(--ink);border:1px solid var(--line);font:600 12px var(--sans);padding:6px 12px}
+  .history-mobile-chooser button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  main[data-mobile-panel="controls"] .history-panel,main[data-mobile-panel="history"] .workgrid>aside{display:none}
+}
+.history-heading,.history-footer,.history-figures figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.history-heading h2{font:700 18px/1.3 var(--sans);letter-spacing:0;margin:0}
+.history-clock,.history-figures output{font:600 12px var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.history-figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:10px 0}
+.history-figures figure{min-width:0;margin:0;background:#faf9f3;border:1px solid var(--line);padding:10px 10px 3px}
+.history-figures figcaption{font-size:13px;line-height:1.3;font-weight:600;align-items:baseline;min-height:19px}
+.history-figures output{white-space:nowrap;font-size:11px}
+.history-figures canvas{width:100%;height:86px;display:block}.history-figures canvas.seekable{cursor:crosshair;touch-action:pan-y}
+.history-note{font-size:12px;line-height:1.55;color:var(--muted);margin:0}.history-download{font:600 12px var(--sans);padding:4px 0;border:0;border-bottom:1px solid currentColor;white-space:nowrap;color:var(--ink);background:transparent}
+@media(min-width:820px){body[data-page="experiment"] .workgrid,body[data-page="lab"] .workgrid{min-height:0}.stage{min-height:300px}}
+@media(max-width:760px){.history-figures{gap:6px}.history-figures figure{padding:6px 4px 0}.history-figures figcaption{align-items:start;flex-wrap:wrap;gap:3px}.history-figures canvas{height:75px}}
+@media(max-width:540px){.history-panel{margin-top:12px}.history-heading h2{font-size:16px}.history-figures{grid-template-columns:1fr;gap:4px}.history-figures figure{display:grid;grid-template-columns:minmax(95px,.42fr) minmax(0,1fr);align-items:center;padding:1px 6px}.history-figures figcaption{display:grid;font-size:10px}.history-figures canvas{height:59px}.history-clock,.history-download{font-size:10px}.history-note{font-size:10px}.history-footer{align-items:start}}

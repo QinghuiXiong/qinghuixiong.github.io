@@ -1,10 +1,58 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>互动模拟台 · Fracture Atlas</title><link rel="stylesheet" href="style.css"><script defer src="locale.js"></script><script defer src="nav.js"></script><script defer src="engine.js"></script><script defer src="drawing.js"></script><script defer src="lab.js"></script></head><body data-page="lab"><header id="mast"></header>
-<main class="wrap inner"><div class="page-head"><div><p class="eyebrow"><i></i> LIVE SIMULATOR</p><h1>互动模拟台<span>.</span></h1></div><a class="next" href="experiment.html">对照真实试验 ↗</a></div>
-<div class="workgrid"><section class="scope"><div class="instrument-head"><span><b class="dot green"></b> <span id="simStatus">正在计算</span></span><span>2D · 弹簧格点</span></div>
-<div class="stage"><canvas id="labCanvas" aria-label="双缺口格点试件。拖动上夹具施加加载，也可使用右侧滑块。" role="img"></canvas></div>
-<div class="instrument-foot"><span class="scale"><i></i> 拉伸比 0 → 1</span><span><b class="dash"></b> 断键</span><span class="units">坐标 / mm</span></div></section>
-<aside class="panel controls"><div class="panel-title"><h2>加载控制</h2><button id="reset" class="minimal">↺ 重置</button></div>
-<p class="hint">拖动上夹具，或调整下方滑块。</p>
-<div class="presets" aria-label="加载预设"><button data-preset="tension">拉伸</button><button data-preset="shear">剪切</button><button data-preset="mixed">偏心拉伸</button></div>
-<div id="sliders"></div><div class="live-stats"><div><small>累计断键</small><strong id="lost">0</strong></div><div><small>最大拉伸比</small><strong id="level">0.00</strong></div></div>
-<div class="buttonrow"><button id="ramp" class="button hot">自动加载 ▷</button><button id="pause" class="button quiet">暂停</button></div><p class="fine">加载量已归一化。卸载保留断键，切换预设会重置试件。</p></aside></div></main></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>互动模拟台 · Fracture Atlas</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="telemetry.css">
+  <script defer src="locale.js?v=2"></script>
+  <script defer src="nav.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="drawing.js"></script>
+  <script defer src="lab-renderer.js"></script>
+  <script defer src="telemetry.js"></script>
+  <script defer src="lab.js?v=2"></script>
+</head>
+<body data-page="lab">
+  <header id="mast"></header>
+  <main class="wrap inner">
+    <div class="page-head">
+      <div><p class="eyebrow"><i></i> LIVE SIMULATOR</p><h1>互动模拟台</h1></div>
+      <a class="next" href="experiment.html">对照真实试验 ↗</a>
+    </div>
+    <div class="workgrid">
+      <section class="scope">
+        <div class="instrument-head">
+          <span><b class="dot green"></b> <span id="simStatus">正在计算</span></span>
+          <div class="field-switch" role="group" data-zh-label="插值场" data-en-label="Interpolated field">
+            <button type="button" data-view="tensile" data-en="Tensile field" aria-pressed="true">拉伸场</button>
+            <button type="button" data-view="damage" data-en="Damage field" aria-pressed="false">损伤场</button>
+          </div>
+        </div>
+        <div class="stage"><canvas id="labCanvas" aria-label="双缺口格点试件。拖动上夹具施加加载，也可使用右侧滑块。" role="img"></canvas></div>
+        <div class="lab-legend">
+          <div class="field-key"><span id="fieldName" data-en="Tensile ratio">拉伸比</span><span>0</span><i id="fieldScale"></i><span>1</span></div>
+          <div class="direction-key" data-zh-label="断键方向，相对水平轴" data-en-label="Undirected bond angle relative to the horizontal axis"><span data-en="Bond angle">断键方向</span><span><i></i>0°</span><span><i></i>+45°</span><span><i></i>90°</span><span><i></i>−45°</span></div>
+          <span class="legend-units">Y–Z / mm</span>
+        </div>
+      </section>
+      <aside class="panel controls">
+        <div class="panel-title"><h2>加载控制</h2><button id="reset" class="minimal">↺ 重置</button></div>
+        <p class="hint"><span data-en="The example loads off-center. Drag the top grip or adjust the sliders.">示例采用偏心加载。可拖动上夹具或调整滑块。</span></p>
+        <div class="presets" aria-label="加载预设"><button data-preset="tension">拉伸</button><button data-preset="shear">剪切</button><button data-preset="mixed">偏心拉伸</button></div>
+        <div id="sliders"></div>
+        <div class="live-stats"><div><small>累计断键</small><strong id="lost">0</strong></div><div><small>最大拉伸比</small><strong id="level">0.00</strong></div></div>
+        <div class="buttonrow"><button id="ramp" class="button hot">自动加载 ▷</button><button id="pause" class="button quiet">暂停</button></div>
+        <p class="fine">加载量已归一化。卸载保留断键，切换预设会重置试件。</p>
+        <details class="field-notes">
+          <summary data-en="Reading the fields and markers">场量与断键标记</summary>
+          <p data-en="At each node, the tensile ratio is the largest positive strain in an intact bond divided by the critical tensile strain. Damage is the fraction of initially connected bonds that have failed. Both fields are interpolated between the deformed nodes.">拉伸比取节点相连完好键中的最大正应变，除以临界拉伸应变。损伤取该节点断键数占初始相连键数的比例。两种场量均在变形后的格点之间插值。</p>
+          <p data-en="Each marker follows the current midpoint of one failed bond. Color gives its undeformed angle relative to the horizontal Y axis. A brief ring marks a new failure; several midpoints may coincide.">每个彩点跟随一条已断键的当前中点。颜色区分该键在初始状态下与水平 Y 轴的夹角，短暂圆环标记新增断键。不同断键的中点可能重合。</p>
+        </details>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+.field-switch {display:inline-flex;align-items:stretch;border:1px solid #6d8392}
+.field-switch button {color:#cfdae2;border:0;background:transparent;padding:5px 12px;font:600 11px/1.2 var(--sans)}
+.field-switch button[aria-pressed="true"] {color:#12263a;background:#d5e4ea}
+.field-switch button:hover {box-shadow:inset 0 -2px #829aea}
+.field-switch button:focus-visible {outline:2px solid white;outline-offset:1px}
+body[data-page="lab"] .instrument-head {min-height:42px}
+body[data-page="lab"] .scope {background:#142335}
+.lab-legend {color:#d6e2eb;display:flex;align-items:center;flex-wrap:wrap;gap:6px 19px;min-height:40px;margin:0 13px;padding:7px 0;border-top:1px solid #48607480;font-size:11px;line-height:1.2}
+.field-key,.direction-key,.direction-key span {display:inline-flex;align-items:center;gap:5px}
+.field-key i {width:57px;height:6px;background:linear-gradient(90deg,#1f3753,#245687,#2889a4,#52b9a8,#c0da8b,#ffdc6d)}
+.field-key i.damage {background:linear-gradient(90deg,#232f49,#404272,#6e4e98,#b3609c,#ee9081,#ffda8f)}
+.direction-key {gap:8px}
+.direction-key i {display:inline-block;width:7px;height:7px;border-radius:50%}
+.direction-key span:nth-child(2) i {background:#ffce66}.direction-key span:nth-child(3) i {background:#f784cd}
+.direction-key span:nth-child(4) i {background:#ff795f}.direction-key span:nth-child(5) i {background:#70e0ff}
+.legend-units {margin-left:auto;font-family:var(--mono);font-size:10px;color:#adbfcc}
+.field-notes {grid-column:1/-1;border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:12px;line-height:1.55}
+.field-notes summary {cursor:pointer;font-weight:600}
+.field-notes p {color:var(--muted);margin:7px 0}
+@media(max-width:620px) {
+  body[data-page="lab"] .instrument-head {min-height:32px}
+  .field-switch button {padding:4px 8px;font-size:10px}
+  .lab-legend {min-height:30px;gap:5px 9px;font-size:9px;margin:0 9px;padding:5px 0}
+  .field-key i {width:26px;height:4px}
+  .direction-key {gap:5px}
+  .direction-key i {width:5px;height:5px}
+  .legend-units {font-size:9px}
+  .field-notes {font-size:10px;margin-top:4px;padding-top:5px}
+}
