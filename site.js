@@ -59,7 +59,7 @@
       const [path, section] = anchor.getAttribute("href").split("#");
       return [anchor, path, section];
     })
-    .filter(([, href]) => /^(?:(?:fracture|camera-graph)\/)?[a-z]+\.html$/.test(href));
+    .filter(([, href]) => /^[a-z]+\.html$/.test(href));
   function preference() {
     try { return localStorage.getItem("qx-language"); } catch { return null; }
   }
@@ -92,7 +92,7 @@
     });
     for (const [anchor, path, section] of internal) {
       const query = new URLSearchParams({lang: next});
-      if (anchor !== back && !path.includes("/")) query.set("via", page);
+      if (anchor !== back) query.set("via", page);
       anchor.setAttribute("href", path + "?" + query + (section ? "#" + section : ""));
     }
   }

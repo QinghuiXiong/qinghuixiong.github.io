@@ -1,0 +1,8 @@
+# Keep these projects in the working tree while they are off the public site.
+exclude:
+  - camera-graph
+  - fracture
+  - project-nav.css
+  - project-nav.js
+  - assets/math/camera-graph.svg
+  - assets/math/fracture.svg
